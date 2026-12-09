@@ -16707,3 +16707,18 @@ En teléfonos bajos (alto ≤ 600) la foto y los números se achican; acostado l
 Probado con `plan-v322.js`: las 31 cartas en 17 tamaños (de 320x568 a 440x956, el clásico y tres acostados; 4.467 controles) y el recorrido real con el mouse (fila, carta, cartel, tocar). Acostado, los duelos llevan el rótulo al lado del número para no rodar.
 
 Para volver atrás: tag `jugada-antes-de-foto-chica` (= v321).
+
+## v323 · La mesa de escritorio (compu y tablet acostada)
+
+Hasta la v322, en compu y tablet el juego se abría adentro de un marco: el teléfono en una columna al centro (en una notebook de 1366x768, 400px, el 29% del ancho). Ahora, con la pantalla acostada y el lado corto de 600 o más (compu con Windows, Mac o Linux en cualquier navegador, y tablet acostada), el juego ocupa la pantalla entera:
+
+- **Arriba el marcador con el tiempo** y, debajo, **LA POSIBILIDAD DE GOL** del ancho del tablero.
+- **El tablero al medio**, medido por el alto (`deskMedir`): las cuatro filas llenan lo que queda y el ancho sale de cartas de 0,8 a 1,05 (ancho/alto). Crece con la ventana (cartas de 131 en 1366x768, 209 en 1920x1080).
+- **A la izquierda TU EQUIPO y el PLANTEL; a la derecha los ÍTEMS**, con su efecto y descripción. Los costados miden entre 215 y 330. En el 1 vs 1 no se cruzan: el local a la izquierda y el visitante a la derecha.
+- **Pantalla completa sin scroll**: las tarjetas y los carteles que no entran en el alto se achican en proporción con `zoom` (`deskEncajar`, piso del 55%) en vez de rodar.
+- En cartas angostas (tablet) la banda MINI JUEGO pasa a ser el 🕹️ delante del nombre, como en el teléfono.
+- El estilo es el de siempre: sólo cambia dónde va cada cosa. Todo cuelga de `html.desk` en su propia hoja (`#estiloDesk`, así también vale en el clásico).
+
+El teléfono (lado corto menor a 600, parado o acostado) no cambia, y la tablet parada sigue en el marco. `?columna=1` abre la columna de teléfono como antes. Se eligió la A entre cuatro (tu equipo | ítems, medidores, vos | el rival, barras finas).
+
+Para volver atrás: tag `escritorio-antes-de-mesa` (= v322).

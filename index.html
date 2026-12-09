@@ -54,6 +54,15 @@
     if(window.top !== window.self) return;                 // ya es el marco (o un marco ajeno)
     if(/[?&]sinmarco=1/.test(location.search)) return;
     if(Math.min(window.innerWidth, window.innerHeight) < 600) return;   // teléfono, parado o acostado
+    /* **Compu y tablet acostada: la mesa de escritorio (v323).** Sin marco: el juego
+       ocupa la pantalla entera con el tablero al medio y la información a los
+       costados (ver «LA MESA DE ESCRITORIO»). Todo lo de escritorio cuelga de la
+       clase `desk`, así que el teléfono no se entera. `?columna=1` vuelve a la
+       columna de teléfono en su marco, como hasta la v322. */
+    if(window.innerWidth > window.innerHeight && !/[?&]columna=1/.test(location.search)){
+      document.documentElement.classList.add('desk');
+      return;
+    }
     /* El resto del archivo no hace falta acá: se lee como texto escondido, así no
        corre el juego dos veces y la carga termina normal (con window.stop() la
        página de afuera quedaba sin el evento load). */
@@ -79,6 +88,7 @@
     /* El tamaño del juego (w x h, en píxeles de teléfono) y cuánto se agranda (k). */
     function medir(){
       var W = window.innerWidth, H = window.innerHeight, k, w, h;
+      if(W > H && Math.min(W, H) >= 600 && !/[?&]columna=1/.test(location.search)){ location.reload(); return; }   // v323: acostada, a la mesa de escritorio
       k = Math.max(1, Math.min(W / 402, H / 784));
       var col = k > 1 ? 402 * k : Math.max(400, Math.min(560, 0.513 * H));
       col = Math.min(W, col);
@@ -11426,6 +11436,60 @@ html.html-menu, html.html-menu body{overflow:hidden}
   :root .mq-nom{margin-bottom:-8.5px}
 }
 </style>
+<!-- la mesa de escritorio (v323): hoja propia, así el clásico (que apaga estiloLed) también la tiene -->
+<style id="estiloDesk">
+/* ================= LA MESA DE ESCRITORIO (v323) =================
+   Compu (Windows, Mac, Linux) y tablet acostada. Como Sol Cesto: el tablero al
+   medio ocupando todo el alto y la información a los costados; arriba el
+   marcador con el tiempo y, debajo, LA POSIBILIDAD DE GOL del ancho del
+   tablero. Pantalla completa: nada rueda y todo entra.
+
+   · **Los costados se cruzan**: TU EQUIPO y el PLANTEL (que viven en `.lado.der`)
+     van a la izquierda y los ÍTEMS (`.lado.izq`) a la derecha. En el 1 vs 1 no:
+     el local sigue a la izquierda y el visitante a la derecha.
+   · **La mesa se mide por el alto** (`deskMedir`): las cuatro filas llenan lo
+     que queda debajo de la posibilidad de gol y el ancho sale de cartas de 0,8
+     a 1,05 (ancho/alto), con los costados entre 215 y 330 de ancho.
+   · El estilo es el de siempre: sólo cambia dónde va cada cosa.
+   · Todo cuelga de `html.desk`, que pone el arranque sólo con la pantalla
+     acostada y el lado corto de 600 o más: el teléfono no lo ve nunca.
+   Se eligió la A entre cuatro (tu equipo | ítems, medidores, vos | el rival,
+   barras finas). Para volver atrás: tag `escritorio-antes-de-mesa`; `?columna=1`
+   abre la columna de teléfono como antes. */
+/* la página sin su margen de 14px ni el hueco del pie: la mesa ya deja el lugar del pie */
+html.desk body{overflow:hidden;padding:0;margin:0;min-height:0;height:100dvh}
+html.desk .wrap{
+  max-width:none;width:100%;height:calc(100dvh - var(--ftH, 30px));box-sizing:border-box;margin:0;padding:10px 18px;
+  display:grid;grid-template-columns:var(--lado, 250px) var(--mesaW, 600px) var(--lado, 250px);
+  grid-template-rows:auto minmax(0, 1fr);grid-template-areas:"marq marq marq" "izq centro der";
+  justify-content:center;column-gap:16px;row-gap:10px;
+}
+html.desk .cancha{display:contents}
+html.desk .marquesina{grid-area:marq;margin:0;padding:6px 22px}
+html.desk .mq-n{font-size:44px}
+html.desk{--cro:58px}
+html.desk .centro{grid-area:centro;display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+html.desk #golBanner{margin:0;width:100%;max-width:none}
+html.desk .board-zona{width:100%;margin:0}
+html.desk .board{height:var(--mesaH, auto)}
+html.desk .lado{position:static;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+html.desk .lado.der{grid-area:izq}
+html.desk .lado.izq{grid-area:der}
+html.desk .cancha:has(#jugL .jp) .lado.izq{grid-area:izq}
+html.desk .cancha:has(#jugL .jp) .lado.der{grid-area:der}
+html.desk .lado .panel{margin:0;width:100%;box-sizing:border-box;flex:0 0 auto}
+/* la banda MINI JUEGO, al ancho de la carta (la de compu estaba hecha para cartas de 190) */
+html.desk .cell .c-out .mj-lb{font-size:clamp(7.5px, calc(var(--cartaW, 150px) * .066), 10.8px);letter-spacing:clamp(.4px, calc(var(--cartaW, 150px) * .011), 2.2px);padding:2px 6px}
+/* cartas angostas (tablet): como en el teléfono, la banda se va y el nombre del mini juego lleva el 🕹️ */
+html.desk-angosta .cell .c-out .mj-lb:is(.mj-favor, .mj-rival, .mj-duelo){display:none !important}
+html.desk-angosta .cell .c-out .mj-lb:is(.mj-favor, .mj-rival, .mj-duelo) + .mj::before{content:'🕹️';display:inline;margin-right:2px;line-height:0}
+html.desk-angosta .cell .c-out .mj-lb:is(.mj-favor, .mj-rival, .mj-duelo) + .mj{white-space:nowrap;letter-spacing:-.3px;font-size:.78em}
+/* Las tarjetas y los carteles **se encajan** (`deskEncajar`): si el contenido no
+   entra en el alto de la pantalla, se achican en proporción con `zoom` en vez
+   de rodar. El diseño es el mismo, sólo más chico. */
+html.desk #card, html.desk .pop-velo > *{transform-origin:50% 50%}
+
+</style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
 /* ?efectos=siempre: los «+1 ⚡ o -1 ❤» en todas las cartas, como hasta la v304. */
@@ -13411,7 +13475,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 322;
+const VERSION = 323;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -14681,6 +14745,90 @@ function ajustarEscudosCartas(){
   });
 }
 function ajustarCartas(){ ajustarNombresCartas(); ajustarEscudosCartas(); }
+/* **La mesa de escritorio por el alto (v323).** Con `html.desk`: las cuatro
+   filas llenan lo que queda debajo de la posibilidad de gol y de las columnas,
+   y el ancho sale de cartas de 0,8 a 1,05 (ancho/alto) sin comerse los
+   costados (215 a 330). Se recalcula al cambiar la ventana o lo de arriba de
+   la mesa (el cartel de gol que aparece, las columnas que se muestran). */
+function deskMedir(){
+  const H = document.documentElement;
+  if(!H.classList.contains('desk')) return;
+  const z = document.querySelector('.board-zona'), picks = $('colPicks'), ft = document.querySelector('.ft');
+  if(!z) return;
+  const cs = getComputedStyle(H);
+  const fp = parseFloat(cs.getPropertyValue('--fpick')) || 52, gap = parseFloat(cs.getPropertyValue('--gap')) || 8;
+  const ftH = ft ? ft.offsetHeight : 30;
+  const arriba = z.getBoundingClientRect().top + (picks && picks.offsetParent ? picks.offsetHeight + 8 : 0);
+  const alto = Math.max(260, innerHeight - ftH - 10 - arriba);
+  const cartaH = (alto - 3 * gap) / 4;
+  const LMIN = 215, LMAX = 330, PAD = 36 + 32;
+  const libre = innerWidth - PAD - 2 * LMIN;
+  const cartaW = Math.max(cartaH * .8, Math.min(cartaH * 1.05, (libre - fp - 4 * gap) / 4));
+  const ancho = Math.min(libre, fp + gap + 4 * cartaW + 3 * gap);
+  const lado = Math.max(LMIN, Math.min(LMAX, (innerWidth - PAD - ancho) / 2));
+  const pone = (k, v) => { if(H.style.getPropertyValue(k) !== v) H.style.setProperty(k, v); };
+  pone('--ftH', ftH + 'px'); pone('--mesaH', Math.floor(alto) + 'px'); pone('--mesaW', Math.floor(ancho) + 'px');
+  pone('--lado', Math.floor(lado) + 'px'); pone('--cartaW', Math.floor(cartaW) + 'px');
+  H.classList.toggle('desk-angosta', cartaW < 115);
+}
+/* **Encajar en el alto (v323).** En escritorio las tarjetas (el #card) y los
+   carteles (lo que cuelga del velo) no ruedan: si lo que traen mide más que la
+   pantalla, se achican en proporción con `zoom` hasta entrar, con un piso del
+   55%. Se mide sin zoom cada vez que cambia lo que muestran, la ventana o
+   termina de cargar una imagen adentro. */
+function deskEncajar(){
+  const H = document.documentElement;
+  if(!H.classList.contains('desk')){
+    document.querySelectorAll('#card, .pop-velo > *').forEach(e => { if(e.style.zoom){ e.style.zoom = ''; e.style.maxHeight = ''; } });
+    return;
+  }
+  const ft = document.querySelector('.ft');
+  const tope = innerHeight - (ft ? ft.offsetHeight : 30) - 16;
+  const cajas = [];
+  const ov = $('overlay');
+  if(ov && ov.classList.contains('open')) cajas.push($('card'));
+  document.querySelectorAll('.pop-velo').forEach(v => { if(v.firstElementChild) cajas.push(v.firstElementChild); });
+  cajas.forEach(el => {
+    if(!el) return;
+    el.style.zoom = ''; el.style.maxHeight = '';
+    const alto = Math.max(el.scrollHeight, el.getBoundingClientRect().height);
+    if(alto <= tope) return;
+    /* el tope de alto propio de la tarjeta también se achica con el zoom: se lo
+       agranda en la misma proporción para que lo de adentro entre entero */
+    const z = Math.max(.55, Math.floor((tope - 2) / alto * 1000) / 1000);
+    el.style.zoom = String(z);
+    el.style.maxHeight = 'none';
+  });
+}
+(function(){
+  if(!document.documentElement.classList.contains('desk')) return;
+  let pend = 0;
+  const otra = () => { if(pend) return; pend = requestAnimationFrame(() => { pend = 0; deskEncajar(); }); };
+  const adentro = n => n && n.nodeType === 1 && !!n.closest('#card, .pop-velo');
+  new MutationObserver(ms => { if(ms.some(m => adentro(m.target) || [...m.addedNodes].some(x => x.nodeType === 1 && x.classList && x.classList.contains('pop-velo')))) otra(); })
+    .observe(document.body, { childList:true, subtree:true });
+  const ov = $('overlay'); if(ov) new MutationObserver(otra).observe(ov, { attributes:true, attributeFilter:['class'] });
+  document.addEventListener('load', e => { if(adentro(e.target)) otra(); }, true);
+  window.addEventListener('resize', otra);
+})();
+(function(){
+  /* el arranque pone `desk` con la pantalla acostada; si la ventana deja de
+     serlo (se achica o se para), se saca y queda el diseño de siempre */
+  const H = document.documentElement;
+  const toca = () => window.innerWidth > window.innerHeight && Math.min(window.innerWidth, window.innerHeight) >= 600 &&
+                     window.top === window.self && !/[?&]columna=1/.test(location.search);
+  if(!H.classList.contains('desk')) return;
+  let pend = 0;
+  const otraVez = () => { if(pend) return; pend = requestAnimationFrame(() => { pend = 0; H.classList.toggle('desk', toca()); deskMedir(); deskMedir(); }); };
+  window.addEventListener('resize', otraVez);
+  if(window.ResizeObserver){
+    const ro = new ResizeObserver(otraVez);
+    ['golBanner', 'colPicks'].forEach(id => { const e = $(id); if(e) ro.observe(e); });
+    const mq = document.querySelector('.marquesina'); if(mq) ro.observe(mq);
+  }
+  if(document.fonts) document.fonts.ready.then(otraVez);
+  otraVez();
+})();
 /* Otra vez cuando cambia el tamaño de la mesa (girar, la ventana, la mesa que
    aparece después de estar oculta) y cuando terminan de llegar las letras. */
 (function(){
