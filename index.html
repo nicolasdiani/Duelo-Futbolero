@@ -13097,6 +13097,10 @@ const RONDA = i => (G.copa && G.copa[i]) || RONDAS[i];
    era muy poco. Ahora son 3,3,4,4,5. Simulado (6.000 copas por estrategia):
    la final se gana el 57,6% en vez del 61,6% y todas las formas de repartir
    los stats quedan entre 15,4% y 16,7% de campeón. */
+/* **JUGADA CLARA, un punto menos en semifinal y final (v327).** Pesaba 3 en
+   las cuatro rondas de después de 16avos; en la semifinal y la final pasa a 2,
+   para que los partidos decisivos tengan menos goles regalados. Para volver
+   atrás: tag `jugada-mesa-antes-de-semi`. */
 const POOLS = {
   1:[['defensor',9,1,3],['arquero',4,1,3],['medio',5,1,2],['delantero',4,1,1],
      ['jugada',5],['pasegol',5],['corner',5],
@@ -13115,13 +13119,13 @@ const POOLS = {
      ['fama',4],['publicidad',3],['sponsor',2],
      ['amarilla',3],['roja',1],['offside',2]],
   4:[['defensor',9,[3,3,4,4,5]],['arquero',4,[3,3,4,4,5]],['medio',5,[2,3,3,4]],['delantero',7,[2,3,3,4]],
-     ['jugada',3],['pasegol',3],['corner',3],['libre',4],['penal',3],
+     ['jugada',2],['pasegol',3],['corner',3],['libre',4],['penal',3],
      ['penalC',4],['cornerC',3],['libreC',4],['pasegolC',3],
      ['hinchada',3],['cano',1],['ola',2],['noche',1],['calambre',4,1,1],['lesion',3,2,2],['cooling',2],
      ['fama',4],['publicidad',3],['sponsor',2],
      ['amarilla',3],['roja',1],['autogol',1],['contra',1],['encontra',1],['offside',2]],
   5:[['defensor',9,[3,4,4,5,6]],['arquero',4,[3,4,4,5,6]],['medio',5,[3,3,4,4,5]],['delantero',8,[3,3,4,4,5]],
-     ['jugada',3],['pasegol',3],['corner',3],['libre',4],['penal',3],
+     ['jugada',2],['pasegol',3],['corner',3],['libre',4],['penal',3],
      ['penalC',6],['cornerC',4],['libreC',4],['pasegolC',4],
      ['hinchada',3],['cano',1],['ola',2],['noche',1],['calambre',4,1,1],['lesion',4,2,2],['cooling',2],
      ['fama',3],['publicidad',3],['sponsor',3],
@@ -13560,7 +13564,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 326;
+const VERSION = 327;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,

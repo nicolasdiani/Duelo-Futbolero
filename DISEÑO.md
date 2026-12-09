@@ -16757,3 +16757,13 @@ Con la racha llena (o la del rival, cuando se te funde el aguante) se sortea una
 - Simulado (2.400 copas): JUGADA CLARA sale el 12,4%, la posibilidad termina en gol el 49,5%, 2,62 goles por partido (antes 2,69), 0 a 0 en el 3,7% de los partidos.
 
 Para volver atrás: tag `posibilidad-antes-de-12` (= v325).
+
+## v327 · JUGADA CLARA, un punto menos en semifinal y final
+
+En la mesa, JUGADA CLARA pesaba 3 en las cuatro rondas de después de 16avos. En la **semifinal y la final pasa a 2**, para que los partidos decisivos tengan menos goles regalados. Simulado contra la v326 (2.000 mesas por ronda y 2.400 copas):
+
+- Mesas con JUGADA CLARA: semifinal 37% → **28%**, final 32% → **24%** (16avos 73%, octavos y cuartos 41–44%, sin cambios).
+- Goles por partido en la semifinal 2,80 → 2,70; en la final no cambia (3,0, la llevan los goles del rival).
+- La semifinal y la final se ganan igual dentro del margen (66% y 59%); campeón 16,6% → 15,8%.
+
+Para volver atrás: tag `jugada-mesa-antes-de-semi` (= v326).
