@@ -11557,6 +11557,16 @@ html.desk .cro-lb{font-size:11px;letter-spacing:2px}
 html.desk .mq-reloj{display:flex;flex-direction:column;align-items:center}
 .cro-tiempo{display:none}
 html.desk .cro-tiempo{display:block;margin-top:6px;text-align:center;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:2px;color:var(--dim);white-space:nowrap}
+
+/* ================= LAS PANTALLAS, MÁS GRANDES (v325) =================
+   Sólo escritorio. Las tarjetas (club, cómo se juega, vestuario, mercado,
+   ítems, GANASTE, ELIMINADO, CAMPEÓN, penales, opciones) y los carteles del
+   partido crecen en proporción hasta ocupar bien la pantalla (`deskEncajar`).
+   El menú, que va a sangre, agranda el logo y los botones. Se eligió la A
+   entre tres (más grande, a lo ancho, como el menú). Para volver atrás: tag
+   `pantallas-antes-de-grande`. */
+html.desk .card-menu .mm-abajo{zoom:1.28}
+html.desk .card-menu .mk-nom{zoom:1.15}
 </style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
@@ -13545,7 +13555,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 324;
+const VERSION = 325;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -14861,11 +14871,21 @@ function deskEncajar(){
   cajas.forEach(el => {
     if(!el) return;
     el.style.zoom = ''; el.style.maxHeight = '';
-    const alto = Math.max(el.scrollHeight, el.getBoundingClientRect().height);
-    if(alto <= tope) return;
-    /* el tope de alto propio de la tarjeta también se achica con el zoom: se lo
-       agranda en la misma proporción para que lo de adentro entre entero */
-    const z = Math.max(.55, Math.floor((tope - 2) / alto * 1000) / 1000);
+    /* el menú va a sangre: lo agranda el CSS */
+    if(el.classList.contains('card-menu')) return;
+    const r = el.getBoundingClientRect();
+    const alto = Math.max(el.scrollHeight, r.height), ancho = r.width;
+    /* **Y también crecen (v325).** Las tarjetas y los carteles eran los del
+       diseño de compu viejo: angostos y con la letra chica en una pantalla
+       grande. Ahora se agrandan en proporción hasta ocupar el 86% del alto o el
+       62% del ancho, lo que llegue primero, con un techo de x1,6: el mismo
+       diseño, más grande. Si no entran, se achican como antes (piso 55%). */
+    let z = Math.min(tope * .86 / alto, innerWidth * .62 / ancho, 1.6);
+    if(alto * z > tope - 2) z = (tope - 2) / alto;
+    z = Math.max(.55, Math.floor(z * 1000) / 1000);
+    if(Math.abs(z - 1) < .02) return;
+    /* el tope de alto propio de la tarjeta también cambia con el zoom: se suelta
+       para que lo de adentro entre entero */
     el.style.zoom = String(z);
     el.style.maxHeight = 'none';
   });

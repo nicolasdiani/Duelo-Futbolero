@@ -16736,3 +16736,15 @@ Sólo escritorio y tablet acostada (todo en `#estiloDesk`, bajo `html.desk`). El
 - Todo crece con el alto de la pantalla (`clamp` con `vh`). Las cartas quedan de 105 en 1280x720, 114 en 1366x768, 141 en 1440x900 y 177 en 1920x1080.
 
 Para volver atrás: tag `mesa-antes-de-ajuste` (= v323).
+
+## v325 · Las pantallas de escritorio, más grandes
+
+Sólo escritorio y tablet acostada. Las tarjetas (tu club, cómo se juega, vestuario, mercado, elegí tus ítems, GANASTE, ELIMINADO, CAMPEÓN, penales, opciones) y los carteles del partido (gol, la carta, mini juegos, avisos) eran los del diseño de compu viejo: angostos (520px) y con la letra chica. En 1920x1080 CAMPEÓN o el mercado usaban el 27% del ancho y la mitad del alto.
+
+- **Crecen en proporción** (`deskEncajar`): hasta el 86% del alto o el 62% del ancho, lo que llegue primero, con un techo de x1,6. Es el mismo diseño, más grande: letras, botones, escudos y números crecen juntos. Si no entran, se achican como antes (piso 55%). Nunca hay scroll.
+- **El menú** (a sangre) agranda el logo y los botones.
+- Se eligió la A entre tres (más grande, a lo ancho, como el menú).
+
+Probado en 1280x720, 1366x768, 1920x1080, 2560x1440 y el iPad: ninguna pantalla ni cartel rueda, se sale o se pisa. El jugador automático jugó en compu con los carteles agrandados (penales y partido único ganados, campeonato varios partidos) sin errores. El teléfono no cambia.
+
+Para volver atrás: tag `pantallas-antes-de-grande` (= v324).
