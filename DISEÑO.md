@@ -16748,3 +16748,12 @@ Sólo escritorio y tablet acostada. Las tarjetas (tu club, cómo se juega, vestu
 Probado en 1280x720, 1366x768, 1920x1080, 2560x1440 y el iPad: ninguna pantalla ni cartel rueda, se sale o se pisa. El jugador automático jugó en compu con los carteles agrandados (penales y partido único ganados, campeonato varios partidos) sin errores. El teléfono no cambia.
 
 Para volver atrás: tag `pantallas-antes-de-grande` (= v324).
+
+## v326 · LA POSIBILIDAD DE GOL: JUGADA CLARA al 12%
+
+Con la racha llena (o la del rival, cuando se te funde el aguante) se sortea una de cinco llegadas. Hasta la v325 las cinco salían el 20% cada una. Ahora JUGADA CLARA (gol seguro) sale el **12%** y las otras cuatro (PENAL, PASE GOL, CÓRNER, TIRO LIBRE) el **22%** cada una, de los dos lados (SIT_FAVOR y SIT_RIVAL usan el mismo mazo). La posibilidad pasa a pagar **50% de gol** (antes 54%).
+
+- El recuadro de la mesa decía «51% de gol» escrito a mano (pagaba 54%): ahora lo calcula `esperadoDe(SIT_FAVOR)`, igual que la ficha.
+- Simulado (2.400 copas): JUGADA CLARA sale el 12,4%, la posibilidad termina en gol el 49,5%, 2,62 goles por partido (antes 2,69), 0 a 0 en el 3,7% de los partidos.
+
+Para volver atrás: tag `posibilidad-antes-de-12` (= v325).

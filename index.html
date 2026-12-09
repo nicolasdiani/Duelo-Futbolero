@@ -11775,7 +11775,7 @@ if(/[?&]clasico=1/.test(location.search)){
         <span class="gb-txt">
           <!-- una caja por letra para la ola (v274); el lector de pantalla lee el rótulo entero -->
           <span class="gb-t" aria-label="LA POSIBILIDAD DE GOL"><span aria-hidden="true"><span class="gb-l" style="--i:0">L</span><span class="gb-l" style="--i:1">A</span> <span class="gb-l" style="--i:2">P</span><span class="gb-l" style="--i:3">O</span><span class="gb-l" style="--i:4">S</span><span class="gb-l" style="--i:5">I</span><span class="gb-l" style="--i:6">B</span><span class="gb-l" style="--i:7">I</span><span class="gb-l" style="--i:8">L</span><span class="gb-l" style="--i:9">I</span><span class="gb-l" style="--i:10">D</span><span class="gb-l" style="--i:11">A</span><span class="gb-l" style="--i:12">D</span> <span class="gb-l" style="--i:13">D</span><span class="gb-l" style="--i:14">E</span> <span class="gb-l" style="--i:15">G</span><span class="gb-l" style="--i:16">O</span><span class="gb-l" style="--i:17">L</span></span></span>
-          <span class="gb-s">Cambiás la racha por una llegada clara &middot; 51% de gol &middot; gasta una jugada</span>
+          <span class="gb-s">Cambiás la racha por una llegada clara &middot; 50% de gol &middot; gasta una jugada</span>
         </span>
         <span class="gb-go">USAR</span>
         <!-- la segunda pelota: el título queda entre las dos -->
@@ -13397,44 +13397,49 @@ function esperarOClick(wrap, ms){
    la dificultad**: el rival pasa de 38% a 51% por llegada, y una de cada
    cinco veces le toca la JUGADA CLARA, que entra sin sorteo. */
 const SIT_RIVAL = [
-  { key:'jugada',  ico:'⚽', nm:'JUGADA CLARA', p:1, peso:1,
+  { key:'jugada',  ico:'⚽', nm:'JUGADA CLARA', p:1, peso:12,
     gol:'💥 Jugada perfecta del rival. La define de primera y no hay nada que hacer.',
     no: '' },
   /* **2/3 y no 50%.** El penal no se tira con esta `p`: se juega, y con tres
      palos el arquero acierta uno de cada tres. La `p` se quedó en .50 cuando
      el penal pasó a mini juego, y como es la que alimenta el porcentaje del
      cartel, éste prometía 51% cuando de verdad pagaba 54%. */
-  { key:'penal',   ico:'🎯', nm:'PENAL',      p:2/3, peso:1,
+  { key:'penal',   ico:'🎯', nm:'PENAL',      p:2/3, peso:22,
     gol:'💀 Penal. Cambia el palo y la clava.',
     no: '💀 ¡PENAL ATAJADO! Tu arquero adivina el palo.' },
-  { key:'pasegol', ico:'🤝', nm:'PASE GOL',   p:.40, peso:1,
+  { key:'pasegol', ico:'🤝', nm:'PASE GOL',   p:.40, peso:22,
     gol:'🕳 Se la dejan servida en el área chica y la empuja.',
     no: '🕳 Se la dejan servida pero la manda a las nubes.' },
-  { key:'corner',  ico:'🚩', nm:'CÓRNER',     p:.35, peso:1,
+  { key:'corner',  ico:'🚩', nm:'CÓRNER',     p:.35, peso:22,
     gol:'🌪 Córner, cabezazo del central y adentro.',
     no: '🌪 Córner despejado. Sale la pelota jugando.' },
-  { key:'libre',   ico:'🚧', nm:'TIRO LIBRE', p:.30, peso:1,
+  { key:'libre',   ico:'🚧', nm:'TIRO LIBRE', p:.30, peso:22,
     gol:'🧨 Tiro libre al ángulo. Imposible.',
     no: '🧨 El tiro libre se estrella en la barrera.' }
 ];
 
 const SIT_FAVOR = [
-  /* Las cinco pesan igual: **20% cada una**. Antes la jugada clara salía el 8%
+  /* **JUGADA CLARA, al 12% (v326).** Las otras cuatro, 22% cada una. Con las
+     cinco al 20% el gol seguro salía una de cada cinco veces y la posibilidad
+     pagaba 54%; ahora sale una de cada ocho y paga 50%. Va igual del lado del
+     rival (SIT_RIVAL), que usa el mismo mazo. Los pesos son porcentajes y
+     `pick` los normaliza. Para volver atrás: tag `posibilidad-antes-de-12`.
+     Hasta la v325 las cinco pesaban igual, **20% cada una**. Antes la jugada clara salía el 8%
      y el tiro libre el 25%, así que el premio grande casi no aparecía. */
-  { key:'jugada',  ico:'⚽', nm:'JUGADA CLARA', p:1, peso:1,
+  { key:'jugada',  ico:'⚽', nm:'JUGADA CLARA', p:1, peso:12,
     gol:'⚽ ¡Jugada perfecta! La define de primera y no hay nada que hacer.',
     no: '' },
   /* Lo mismo del otro lado: se juega, no se tira. */
-  { key:'penal',   ico:'🎯', nm:'PENAL',      p:2/3, peso:1,
+  { key:'penal',   ico:'🎯', nm:'PENAL',      p:2/3, peso:22,
     gol:'🎯 Penal. Le cambiás el palo al arquero.',
     no: '🎯 Penal errado. Se te fue arriba del travesaño.' },
-  { key:'pasegol', ico:'🤝', nm:'PASE GOL',   p:.40, peso:1,
+  { key:'pasegol', ico:'🤝', nm:'PASE GOL',   p:.40, peso:22,
     gol:'🤝 Te la dejan servida en el área chica y la empujás.',
     no: '🤝 Te la dejaban servida y la mandás afuera.' },
-  { key:'corner',  ico:'🚩', nm:'CÓRNER',     p:.35, peso:1,
+  { key:'corner',  ico:'🚩', nm:'CÓRNER',     p:.35, peso:22,
     gol:'🚩 Córner, cabezazo del central y adentro.',
     no: '🚩 El córner lo descuelga el arquero rival.' },
-  { key:'libre',   ico:'🚧', nm:'TIRO LIBRE', p:.30, peso:1,
+  { key:'libre',   ico:'🚧', nm:'TIRO LIBRE', p:.30, peso:22,
     gol:'🚧 Tiro libre al ángulo. Impecable.',
     no: '🚧 El tiro libre se estrella en la barrera.' }
 ];
@@ -13555,7 +13560,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 325;
+const VERSION = 326;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -14991,8 +14996,8 @@ function renderBoard(){
   banner.disabled = !rachaReady || !libre;
   banner.classList.toggle('lista', rachaReady);
   banner.querySelector('.gb-s').innerHTML = rachaReady
-    ? 'Cambiás la racha por una llegada clara · 51% de gol · gasta una jugada'
-    : 'Necesitás la racha llena (' + G.rachaMax + ' <i class="ir"></i>) · 51% de gol · gasta una jugada';
+    ? 'Cambiás la racha por una llegada clara · ' + esperadoDe(SIT_FAVOR) + '% de gol · gasta una jugada'
+    : 'Necesitás la racha llena (' + G.rachaMax + ' <i class="ir"></i>) · ' + esperadoDe(SIT_FAVOR) + '% de gol · gasta una jugada';
   /* **La racha se cuenta con rayos, no con un número.** Era el único lugar del
      juego donde se escribía «2/4»; arriba, en la franja de medidores, la misma
      racha ya se dibuja con rayos encendidos y apagados. Acá se usa el mismo
