@@ -16722,3 +16722,17 @@ Hasta la v322, en compu y tablet el juego se abría adentro de un marco: el tel�
 El teléfono (lado corto menor a 600, parado o acostado) no cambia, y la tablet parada sigue en el marco. `?columna=1` abre la columna de teléfono como antes. Se eligió la A entre cuatro (tu equipo | ítems, medidores, vos | el rival, barras finas).
 
 Para volver atrás: tag `escritorio-antes-de-mesa` (= v322).
+
+## v324 · La mesa de escritorio, ajustada
+
+Sólo escritorio y tablet acostada (todo en `#estiloDesk`, bajo `html.desk`). El teléfono no cambia. Se eligió la A entre tres (más grande, marcador de TV, estadio).
+
+- **Las cartas no cambian de tamaño.** Al pasar el mouse (o tomar la fila) aparecía la línea de efectos («la 2ª es roja», «+1 ⚡ o -1 ❤») y le sumaba un renglón a la carta: la fila crecía (en el iPad, de 125 a 151) y empujaba a las otras, que además no medían todas igual. Ahora las cuatro filas miden siempre lo mismo y los efectos van encima de la foto, en un recuadro oscuro de un renglón.
+- **El resaltado, con borde de 3px** del color de cada carta y un halo suave.
+- **TU EQUIPO, PLANTEL e ÍTEMS más grandes**: corazones, rayos, plata, los números de ATAQUE y DEFENSA y los textos de los ítems.
+- **LA POSIBILIDAD DE GOL más alta**, con el título y la bajada al centro y un alto fijo: la mesa no se mueve cuando se llena la racha.
+- **El cartel de arriba más grande** (instancia, escudos, nombres, resultado) y el **reloj redondo más grande**, con el minuto adentro y debajo «1.er TIEMPO» o «2.º TIEMPO» (`#croTiempo`, escondido en el teléfono).
+- En las cartas angostas (1280x720, iPad) los efectos que no entran en un renglón pasan a dos en vez de cortarse.
+- Todo crece con el alto de la pantalla (`clamp` con `vh`). Las cartas quedan de 105 en 1280x720, 114 en 1366x768, 141 en 1440x900 y 177 en 1920x1080.
+
+Para volver atrás: tag `mesa-antes-de-ajuste` (= v323).

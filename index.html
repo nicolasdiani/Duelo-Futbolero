@@ -11489,6 +11489,74 @@ html.desk-angosta .cell .c-out .mj-lb:is(.mj-favor, .mj-rival, .mj-duelo) + .mj{
    de rodar. El diseño es el mismo, sólo más chico. */
 html.desk #card, html.desk .pop-velo > *{transform-origin:50% 50%}
 
+
+/* ================= LA MESA DE ESCRITORIO, AJUSTADA (v324) =================
+   Sólo escritorio (todo bajo `html.desk`). Se eligió la A entre tres (más
+   grande, marcador de TV, estadio). Para volver atrás: tag `mesa-antes-de-ajuste`.
+
+   1 · **Las cartas no cambian de tamaño.** Al pasar el mouse (o tomar la fila)
+       aparecía la línea de efectos —«la 2ª es roja», «+1 ⚡ o -1 ❤»— y le sumaba
+       un renglón a la carta: la fila crecía (en el iPad de 125 a 151) y empujaba
+       a las otras. Ahora las cuatro filas miden siempre lo mismo y los efectos
+       van encima de la foto, en un recuadro oscuro de un renglón. */
+html.desk .board{grid-template-rows:repeat(4, minmax(0, 1fr)) !important;grid-auto-rows:minmax(0, 1fr) !important}
+html.desk .row{min-height:0;height:100%}
+html.desk .row .cell{min-height:0;height:100%;overflow:hidden}
+html.desk .cell .c-out{position:relative}
+html.desk .cell .c-out .efe{position:absolute;left:4px;right:4px;bottom:calc(100% + 3px);margin:0 !important;padding:3px 4px !important;
+  border:0 !important;border-radius:5px;background:rgba(4,10,7,.86);line-height:1.15;z-index:2;white-space:normal;
+  font-size:clamp(9.5px, calc(var(--cartaW, 120px) * .085), 13px) !important}
+/* en las cartas angostas «⚽ GOL o -2 ❤» no entra en un renglón: pasa a dos en vez de cortarse */
+html.desk .cell .c-out .efe .esgol{display:inline}
+html.desk .board .cell, html.desk .board .cell.target:hover{transform:none !important}
+html.desk .board .cell{transition:box-shadow .14s, border-color .14s, opacity .3s}
+/* 2 · **El resaltado, con borde de 3px** del color de cada carta y un halo suave. */
+html.desk .row.hl .cell:not(.empty):not(.lock), html.desk .cell.colhl:not(.empty):not(.lock){
+  border-width:3px;border-color:rgba(var(--tono),1);box-shadow:0 0 14px 1px rgba(var(--tono),.45), var(--canto)}
+/* 3 · **Los costados y la posibilidad de gol más grandes.** Crecen con el alto
+       de la pantalla: un escalón en una notebook, bastante más en Full HD. */
+html.desk .lado .panel{padding:clamp(10px, 1.6vh, 18px) clamp(12px, 1.6vh, 18px)}
+html.desk .lado{gap:clamp(8px, 1.3vh, 14px)}
+html.desk .lado .panel-tit{font-size:clamp(12px, 1.8vh, 16px);letter-spacing:3px;padding-bottom:clamp(6px, 1vh, 10px);margin-bottom:clamp(6px, 1.2vh, 12px)}
+html.desk .lado .rec{padding-top:clamp(5px, .9vh, 10px);padding-bottom:clamp(5px, .9vh, 10px)}
+html.desk .lado .rec-lb{font-size:clamp(10.5px, 1.5vh, 13px);letter-spacing:2.5px}
+html.desk #hearts .med-art, html.desk #racha .med-art{width:clamp(24px, 3.6vh, 38px) !important;height:auto !important;max-width:none}
+html.desk #hearts, html.desk #racha{gap:6px}
+html.desk #dinero{font-size:clamp(22px, 3.4vh, 34px)}
+html.desk #panelPlantel .stat{padding:clamp(8px, 1.2vh, 12px) 14px;gap:14px}
+html.desk #panelPlantel .stat .n{font-size:clamp(34px, 5.4vh, 54px);min-width:clamp(44px, 6.4vh, 64px)}
+html.desk #panelPlantel .stat-txt{font-size:clamp(11.5px, 1.6vh, 14px);line-height:1.35}
+html.desk #panelPlantel .stat-txt b{font-size:clamp(14px, 2.1vh, 19px);letter-spacing:1.5px}
+html.desk .item-list{gap:clamp(6px, 1vh, 10px)}
+html.desk .item-list .item{padding:clamp(8px, 1.2vh, 13px) 14px;gap:12px}
+html.desk .item-list .item .ii svg{width:clamp(24px, 3.4vh, 32px);height:clamp(24px, 3.4vh, 32px)}
+html.desk .item-list .item .inm{font-size:clamp(13.5px, 2vh, 18px);letter-spacing:1px}
+html.desk .item-list .item .ief{font-size:clamp(12.5px, 1.8vh, 16px)}
+html.desk .item-list .item .idesc{font-size:clamp(11px, 1.55vh, 14px);line-height:1.35}
+/*     La posibilidad de gol: más alta, con el título y la bajada al centro y un
+       alto fijo, así la mesa no se mueve cuando se llena la racha. */
+html.desk #golBanner{height:clamp(60px, 8.4vh, 98px);min-height:0;box-sizing:border-box;padding:8px 18px;justify-content:center;text-align:center}
+html.desk #golBanner .gb-txt{flex:1;min-width:0;display:grid;justify-items:center;gap:4px;text-align:center}
+html.desk #golBanner .gb-t{font-size:clamp(19px, 2.8vh, 32px);letter-spacing:2px;white-space:nowrap}
+html.desk #golBanner .gb-s{font-size:clamp(11.5px, 1.55vh, 15px)}
+html.desk #golBanner .gb-ico{width:clamp(30px, 4.4vh, 46px);height:clamp(30px, 4.4vh, 46px);flex:0 0 auto}
+html.desk #golBanner .gb-ico svg{width:100%;height:100%}
+/* 4 · **El cartel de arriba más grande**: instancia, escudos, nombres y
+       resultado; y el reloj redondo más grande, con el minuto adentro y el tiempo
+       del partido debajo (1.er TIEMPO / 2.º TIEMPO). */
+html.desk .marquesina{padding:clamp(6px, 1vh, 12px) 28px;min-height:clamp(78px, 11.4vh, 130px)}
+html.desk .mq-ronda{font-size:clamp(18px, 2.7vh, 30px);letter-spacing:5px}
+html.desk .mq-n{font-size:clamp(46px, 7vh, 82px)}
+html.desk .mq-esc{width:clamp(38px, 5.6vh, 64px);height:clamp(38px, 5.6vh, 64px)}
+html.desk .mq-esc img, html.desk .mq-esc svg{width:auto !important;height:clamp(38px, 5.6vh, 64px) !important}
+html.desk .mq-nom{font-size:clamp(14px, 2.1vh, 21px);letter-spacing:1.5px}
+html.desk .mq-score{gap:22px}
+html.desk{--cro:clamp(64px, 9.4vh, 112px)}
+html.desk .cro-min{font-size:clamp(24px, 3.8vh, 44px)}
+html.desk .cro-lb{font-size:11px;letter-spacing:2px}
+html.desk .mq-reloj{display:flex;flex-direction:column;align-items:center}
+.cro-tiempo{display:none}
+html.desk .cro-tiempo{display:block;margin-top:6px;text-align:center;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:2px;color:var(--dim);white-space:nowrap}
 </style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
@@ -11671,6 +11739,8 @@ if(/[?&]clasico=1/.test(location.search)){
           <span class="cro-lb">MIN</span>
         </div>
       </div>
+      <!-- 1.er / 2.º TIEMPO, debajo del reloj: sólo en escritorio (v324) -->
+      <div class="cro-tiempo" id="croTiempo"></div>
     </div>
   </header>
 
@@ -13475,7 +13545,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 323;
+const VERSION = 324;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -16819,6 +16889,9 @@ function renderCronometro(){
   $('cronoSvg').innerHTML = svg;
 
   $('reloj').textContent = minuto;
+  /* debajo del reloj, en escritorio (v324): en qué tiempo va el partido */
+  const ct = $('croTiempo');
+  if(ct) ct.innerHTML = minuto < 45 ? '1.<sup>er</sup> TIEMPO' : '2.º TIEMPO';
   const box = $('m-reloj');
   box.classList.toggle('urgente', quedan === 2);
   box.classList.toggle('ultima',  quedan === 1);
