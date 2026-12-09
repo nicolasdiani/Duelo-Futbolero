@@ -13564,7 +13564,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 327;
+const VERSION = 328;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -17429,7 +17429,13 @@ function trabarUna(){
        las últimas, el castigo se pierde: no tiene sentido rematar una fila que
        no da más, ni buscarle otra fila donde caer. */
     if(libres.length > 1){
-      G.grid[r][libres[rnd(libres.length)]].lock = true;
+      /* **Y si en la fila quedó una JUGADA CLARA, se traba ésa (v328).** Te
+         quedaste dos veces en la fila y el gol seguro no salió: el rival te lo
+         cierra. Si no hay, la carta sigue siendo al azar. Para volver atrás:
+         tag trabas-antes-de-jugada. */
+      const jc = libres.filter(c => G.grid[r][c].type === 'jugada');
+      const c = jc.length ? jc[0] : libres[rnd(libres.length)];
+      G.grid[r][c].lock = true;
       return;
     }
   }

@@ -16767,3 +16767,11 @@ En la mesa, JUGADA CLARA pesaba 3 en las cuatro rondas de después de 16avos. En
 - La semifinal y la final se ganan igual dentro del margen (66% y 59%); campeón 16,6% → 15,8%.
 
 Para volver atrás: tag `jugada-mesa-antes-de-semi` (= v326).
+
+## v328 · El castigo por repetir fila traba la JUGADA CLARA
+
+Si elegís la misma fila dos veces seguidas, en la jugada siguiente se traba una carta de esa fila (el castigo existía desde antes). Hasta la v327 esa carta salía al azar. Ahora, **si en la fila quedó una JUGADA CLARA sin jugar, se traba ésa**: te quedaste en la fila y el gol seguro no salió, así que el rival te lo cierra. Si no hay JUGADA CLARA, sigue al azar. Como siempre, la última carta libre de una fila no se traba (si la JUGADA es la única que queda, el castigo se pierde) y el VAR la puede destrabar. El sorteo normal de trabas (70% por jugada, una por fila) no cambia.
+
+Probado (`plan-v328.js`): 200 de 200 veces se traba la JUGADA cuando está en la fila repetida; sin ella, al azar; y jugando la misma fila dos veces con el mouse, queda trabada.
+
+Para volver atrás: tag `trabas-antes-de-jugada` (= v327).
