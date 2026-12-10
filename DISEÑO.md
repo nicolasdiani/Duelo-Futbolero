@@ -16819,3 +16819,20 @@ Sobre la sección de la v330:
 Probado: `plan-v331.js` (38), `plan-v331-sesion.js` (9), `plan-v332.js` (21), `plan-v330.js` con `?hoy=real` (19), la general 49/49 y las pantallas del teléfono iguales a la base.
 
 Para volver atrás: tag `prode-antes-de-destacados` (= v330).
+
+## v332 · LA PREVIA: el partido suelto se arma solo
+
+El PARTIDO ÚNICO y el PARTIDO DEL DÍA ya no pasan por ELEGÍ TUS ÍTEMS ni por MEJORÁ TU EQUIPO. Una pantalla, **LA PREVIA**, muestra los dos clubes con su perfil, el cruce y lo que ya quedó armado.
+
+- **Cruce de perfiles, piedra, papel o tijera:** OFENSIVO le gana a NEUTRAL (el que propone le gana al que no arriesga), NEUTRAL a DEFENSIVO (con paciencia se abre al que se cierra), DEFENSIVO a OFENSIVO (el que se cierra lo agarra de contra). Mismo perfil: PAREJO.
+- **Stats solos:** 3 y 3. Con VENTAJA, un punto más (DEFENSA contra un ofensivo y contra un defensivo; contra un neutral, al azar). Con DESVENTAJA, los duelos del rival vienen un punto más fuertes.
+- **Dificultad intermedia y con azar:** el nivel del club ya no pesa. El mazo es el de cuartos con los duelos sorteados en un rango propio (`SUELTO_DUELOS`: 3-6, 4-6, 4-7). Calibrado con 5.000 partidos por caso, ganar menos perder: parejo entre −3 y +4, ventaja +8 a +13, desventaja −8 a −13.
+- **Ítems al azar:** 3, entre cinco repartos con la misma chance (2 SUPLENTES + GRITO, 2 SUPLENTES + VAR, 2 GRITOS + SUPLENTES, 2 GRITOS + VAR, uno de cada uno). Nunca 3 iguales, el VAR de a uno, sin SEGUNDO AIRE.
+- **Partido único:** el rival sale de los 30 equipos (antes, siempre uno de nivel 1), nunca tu club ni el último que te tocó. JUGAR OTRO trae otro rival y REVANCHA repite el mismo; los dos pasan por LA PREVIA (antes se salteaban la elección de ítems).
+- **Partido del día:** en ¿CON QUIÉN JUGÁS? cada lado muestra su perfil y su cruce; LA PREVIA vuelve a la fecha sin guardar nada.
+- En compu, stats e ítems van lado a lado y los dos botones también, así la tarjeta crece.
+- El campeonato y el 1 vs 1 no cambian.
+
+Probado: `plan-suelto.js` (31), la general 49/49, `plan-v330/331/331-sesion/332` y las pantallas del teléfono iguales a la base. Análisis en `pruebas/dificultad/` (`plan-dificultad`, `plan-reparto`, `plan-perfiles`, `plan-calibrar2`).
+
+Para volver atrás: tag `suelto-antes-de-previa` (= v331).

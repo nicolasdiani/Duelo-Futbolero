@@ -11736,6 +11736,72 @@ html.desk .card.card-dia:has(.pdr-tabla){max-width:min(760px, 94vw)}
 html.desk .card-dia .pdr-eq{font-size:14px} html.desk .card-dia .pdr-r{font-size:19px}
 html.desk .card-dia .pdr-f{grid-template-columns:minmax(0,1fr) 70px 70px 64px;padding:8px 12px}
 html.desk .card-dia > .pd > .pd-lista.pdr-tabla{display:flex;flex-direction:column}
+/* v332: en ¿CON QUIÉN JUGÁS?, el perfil de cada lado y cómo le queda el cruce */
+.card-dia .pd-perfil{font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:1.2px;padding:3px 7px;border-radius:3px;border:1px solid}
+.card-dia .pd-perfil.pf-of{background:rgba(255,59,82,.16);border-color:rgba(255,59,82,.6);color:#ff8a97}
+.card-dia .pd-perfil.pf-de{background:rgba(77,155,240,.16);border-color:rgba(77,155,240,.6);color:#8cc0ff}
+.card-dia .pd-perfil.pf-pa{background:rgba(245,200,66,.12);border-color:rgba(245,200,66,.55);color:var(--gold)}
+.card-dia .pd-cruce{font-family:var(--tit);font-weight:900;font-size:12px;letter-spacing:1.5px;padding:3px 8px;border-radius:4px}
+.card-dia .pd-cruce.c-ven{background:var(--green);color:#03140a}
+.card-dia .pd-cruce.c-par{border:1px solid var(--line);color:var(--white)}
+.card-dia .pd-cruce.c-des{background:rgba(255,59,82,.2);border:1px solid rgba(255,59,82,.7);color:#ff8a97}
+</style>
+<style id="estiloPrevia">
+/* LA PREVIA del partido suelto (v332): los dos clubes con su perfil, el cruce
+   (VENTAJA / PAREJO / DESVENTAJA), los stats ya puestos y los ítems sorteados. */
+.card-previa .pv{display:grid;gap:12px;text-align:center}
+.card-previa .pv h1{margin:0}
+.card-previa .pv-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.card-previa .pv-lado{display:grid;justify-items:center;gap:6px;min-width:0}
+.card-previa .pv-esc svg,.card-previa .pv-esc img{display:block;height:52px !important;width:auto !important}
+.card-previa .pv-lado b{font-family:var(--tit);font-weight:900;font-size:16px;letter-spacing:1px;color:var(--white);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-previa .pv-x{font-family:var(--led, var(--tit));font-weight:900;font-size:20px;color:var(--dim)}
+.card-previa .pv-pf{display:inline-flex;align-items:center;gap:4px;font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:1.2px;line-height:1;padding:4px 7px;border-radius:3px;border:1px solid;white-space:nowrap}
+.card-previa .pv-pf svg{width:12px;height:12px}
+.card-previa .pv-pf svg .fl,.card-previa .pv-pf svg .fn{fill:none;stroke:currentColor}
+.card-previa .pv-pf.pf-of{background:rgba(255,59,82,.16);border-color:rgba(255,59,82,.6);color:#ff8a97}
+.card-previa .pv-pf.pf-de{background:rgba(77,155,240,.16);border-color:rgba(77,155,240,.6);color:#8cc0ff}
+.card-previa .pv-pf.pf-pa{background:rgba(245,200,66,.12);border-color:rgba(245,200,66,.55);color:var(--gold)}
+.card-previa .pv-cruce{display:grid;gap:4px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3)}
+.card-previa .pv-cruce b{font-family:var(--led, var(--tit));font-weight:900;font-size:24px;letter-spacing:2px;line-height:normal}
+.card-previa .pv-cruce span{font-family:var(--txt);font-size:13px;line-height:1.35;color:var(--dim)}
+.card-previa .pv-cruce.c-ven{border-color:rgba(61,220,107,.6)} .card-previa .pv-cruce.c-ven b{color:var(--green)}
+.card-previa .pv-cruce.c-par b{color:var(--white)}
+.card-previa .pv-cruce.c-des{border-color:rgba(255,59,82,.6)} .card-previa .pv-cruce.c-des b{color:#ff6b7d}
+.card-previa .pv-st{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.card-previa .pv-s{display:inline-flex;align-items:center;gap:6px;font-family:var(--tit);font-weight:800;font-size:13px;letter-spacing:1px;color:var(--dim);padding:6px 10px;border:1px solid var(--line);border-radius:6px}
+.card-previa .pv-s svg{width:16px;height:16px}
+.card-previa .pv-s b{font-family:var(--led, var(--tit));font-size:20px;color:var(--white);line-height:normal}
+.card-previa .pv-s i{font-style:normal;font-size:11px;font-weight:900;color:#03140a;background:var(--green);border-radius:3px;padding:2px 4px}
+.card-previa .pv-s.up{border-color:rgba(61,220,107,.6)}
+.card-previa .pv-items{display:grid;gap:6px}
+.card-previa .pv-rot{font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:2px;color:var(--dim)}
+.card-previa .pv-items > div{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.card-previa .pv-it{display:inline-flex;align-items:center;gap:5px;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:.8px;color:var(--white);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(7,18,13,.7)}
+.card-previa .pv-it .ii-svg{width:18px;height:18px}
+.card-previa .pv-it i{font-style:normal;font-weight:900;color:#140c00;background:var(--gold);border-radius:3px;padding:1px 4px;font-size:11px}
+.card-previa .cta{margin-top:0}
+@media (max-height:600px){
+  .card-previa .pv{gap:8px}
+  .card-previa .pv-esc svg,.card-previa .pv-esc img{height:40px !important}
+  .card-previa .pv-cruce{padding:7px 10px} .card-previa .pv-cruce b{font-size:20px}
+}
+/* En compu (v332): menos alto y más ancho, así deskEncajar la agranda. Los
+   stats y los ítems van lado a lado, y los dos botones también. */
+html.desk .card.card-previa{max-width:min(640px, 92vw)}
+html.desk .card-previa .pv{grid-template-columns:1fr 1fr;column-gap:12px;row-gap:10px}
+html.desk .card-previa .pv > .tag, html.desk .card-previa .pv > h1, html.desk .card-previa .pv-vs, html.desk .card-previa .pv-cruce{grid-column:1 / -1}
+html.desk .card-previa .pv-st, html.desk .card-previa .pv-items{align-self:center}
+html.desk .card-previa .pv-st{flex-wrap:nowrap}
+html.desk .card-previa .pv-items{gap:4px}
+html.desk .card-previa .pv-esc svg, html.desk .card-previa .pv-esc img{height:64px !important}
+html.desk .card-previa .pv-lado b{font-size:19px}
+html.desk .card-previa .pv-cruce span{font-size:14px}
+html.desk .card-previa .pv-pf{font-size:13px;padding:5px 9px} html.desk .card-previa .pv-pf svg{width:14px;height:14px}
+html.desk .card-previa .pv-cruce b{font-size:30px}
+html.desk .card-previa .pv-s{font-size:15px;padding:7px 12px} html.desk .card-previa .pv-s b{font-size:24px} html.desk .card-previa .pv-s svg{width:18px;height:18px}
+html.desk .card-previa .pv-it{font-size:14px;padding:6px 10px} html.desk .card-previa .pv-it .ii-svg{width:20px;height:20px}
+html.desk .card-previa .pv-rot{font-size:12px}
 </style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
@@ -12929,7 +12995,7 @@ function comoSeJuega(alEmpezar){
     G.modo = 'campeonato';
     /* El partido único pasa por el vestuario a elegir sus tres ítems; el
        campeonato arranca directo, que allá los ítems se compran con plata. */
-    if(G.formato === 'unico'){ newRun(false, true); showElegirItems(); }
+    if(G.formato === 'unico') sueltoNuevo();   // v332: LA PREVIA, sin elegir puntos ni ítems
     else newRun();
   };
   if(alEmpezar) $('reglasBack').onclick = () => { showMenu(); };
@@ -13733,7 +13799,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 331;
+const VERSION = 332;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -18780,7 +18846,7 @@ function matchWon(byPens){
       '<button class="cta alt n-linea" id="uMenu">VOLVER AL MENÚ</button>',
       'card-final'
     );
-    $('uOtro').onclick = () => { closeCard(); newRun(false); };
+    $('uOtro').onclick = () => { closeCard(); sueltoNuevo(); };
     $('uMenu').onclick = () => { closeCard(); showMenu(); };
     return;
   }
@@ -19098,7 +19164,7 @@ function matchLost(byPens){
       '<button class="cta alt n-linea" id="uMenu2">VOLVER AL MENÚ</button>',
       'card-final'
     );
-    $('uOtro2').onclick = () => { closeCard(); newRun(false); };
+    $('uOtro2').onclick = () => { closeCard(); sueltoNuevo(true); };
     $('uMenu2').onclick = () => { closeCard(); showMenu(); };
     return;
   }
@@ -19397,6 +19463,108 @@ function showElegirItems(){
     if(go && !go.disabled) go.onclick = () => showRefuerzo(true);   // el vestuario arranca el partido
   };
   pintar();
+}
+
+/* ---------------- LA PREVIA del partido suelto (v332) ----------------
+   El PARTIDO ÚNICO y el PARTIDO DEL DÍA ya no eligen puntos ni ítems: todo se
+   arma solo con el perfil de los dos clubes. Piedra, papel o tijera:
+
+     OFENSIVO le gana a NEUTRAL   · el que propone le gana al que no arriesga
+     NEUTRAL le gana a DEFENSIVO  · con paciencia se abre al que se cierra
+     DEFENSIVO le gana a OFENSIVO · el que se cierra lo agarra de contra
+     mismo perfil                 · parejo
+
+   Stats 3 y 3. Con VENTAJA, un punto más; con DESVENTAJA, los duelos del rival
+   vienen un punto más fuertes. El mazo es el de cuartos con los duelos
+   sorteados en un rango propio, así que el nivel del club no pesa: la
+   dificultad es intermedia y la pone el azar de la mesa.
+
+   Calibrado con `plan-calibrar2.js` (5.000 partidos por caso, sin ítems),
+   ganar menos perder en puntos:
+     rival OFENSIVO  parejo +4 · ventaja +13 · desventaja −13
+     rival NEUTRAL   parejo −3 · ventaja +11 · desventaja −9
+     rival DEFENSIVO parejo +1 · ventaja +8  · desventaja −8
+   Para volver atrás: tag `suelto-antes-de-previa`. */
+const SUELTO_DUELOS = { 6:[3,4,4,5,5,6], 7:[4,4,5,5,6], 8:[4,5,5,6,6,7] };
+for(const k in SUELTO_DUELOS) POOLS[k] = POOLS[3].map(e =>
+  ['defensor','arquero','medio','delantero'].includes(e[0]) ? [e[0], e[1], SUELTO_DUELOS[k]] : e.slice());
+/* por perfil del rival: [mazo, ATAQUE, DEFENSA]; 0 = el punto va a un lado al azar */
+const SUELTO = {
+  of:{ par:[6,3,3], ven:[6,3,4], des:[7,3,3] },
+  pa:{ par:[7,3,3], ven:[7,0,0], des:[8,3,3] },
+  de:{ par:[7,3,3], ven:[7,3,4], des:[8,3,3] }
+};
+const SUELTO_GANA = { of:'pa', pa:'de', de:'of' };
+const SUELTO_POR_QUE = { of:'el que propone le gana al que no arriesga', pa:'con paciencia se abre al que se cierra', de:'el que se cierra lo agarra de contra' };
+/* Los ítems, al azar: tres, nunca los tres iguales, el VAR de a uno y sin
+   SEGUNDO AIRE. Son cinco repartos, cada uno con la misma chance. */
+const SUELTO_ITEMS = [{ suplentes:2, grito:1 }, { suplentes:2, revision:1 }, { grito:2, suplentes:1 }, { grito:2, revision:1 }, { suplentes:1, grito:1, revision:1 }];
+
+const perfilDe = nm => PERFIL_EQUIPO[nm] || 'pa';
+const sueltoCruce = (yo, su) => yo === su ? 'par' : SUELTO_GANA[yo] === su ? 'ven' : 'des';
+
+function armarSuelto(eq, nombre, rival){
+  const yo = perfilDe(G.club), su = eq ? perfilDe(eq.nm) : 'pa';
+  const cruce = sueltoCruce(yo, su);
+  let [lvl, atk, def] = SUELTO[su][cruce];
+  if(!atk) [atk, def] = chance(.5) ? [4, 3] : [3, 4];
+  G.copa = [{ name:nombre, reloj:9, lvl, rival:rival || eq.nm, eq }];
+  G.ronda = 0; G.atk = atk; G.def = def; G.escudoProx = null;
+  G.items = Object.assign({}, SUELTO_ITEMS[rnd(SUELTO_ITEMS.length)]);
+  G.suelto = { yo, su, cruce, eq, nombre, rival:rival || (eq && eq.nm) };
+}
+
+/* PARTIDO ÚNICO: el rival sale de los 30, nunca tu club ni el último que
+   te tocó. La revancha repite rival y vuelve a sortear los ítems. */
+function sueltoNuevo(revancha){
+  const prev = G.suelto;
+  newRun(false, true);
+  if(revancha && prev) armarSuelto(prev.eq, prev.nombre, prev.rival);
+  else {
+    const pool = EQUIPOS.filter(e => e.nm !== G.club && !(prev && e.nm === prev.rival));
+    armarSuelto(pool[rnd(pool.length)], 'PARTIDO ÚNICO');
+  }
+  showPrevia();
+}
+
+function showPrevia(){
+  G.phase = 'market';
+  const S = G.suelto, R = RONDA(0);
+  const adj = p => PERFILES[p].nm.toLowerCase();
+  const chapa = p => '<span class="pv-pf pf-' + p + '">' +
+    (PERFILES[p].ico ? '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + PERFILES[p].ico + '"/></svg>' : '') + PERFILES[p].nm + '</span>';
+  const lado = (esc, nm, p) => '<div class="pv-lado"><span class="pv-esc">' + esc + '</span><b>' + nm + '</b>' + chapa(p) + '</div>';
+  const sube = S.cruce === 'ven' ? (G.atk > G.def ? 'atk' : 'def') : null;
+  const stat = (k, nm, n) => '<span class="pv-s ' + k + (sube === k ? ' up' : '') + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + k + '"/></svg>' + nm + ' <b>' + n + '</b>' + (sube === k ? '<i>+1</i>' : '') + '</span>';
+  const tx = S.cruce === 'ven'
+      ? 'Tu juego ' + adj(S.yo) + ' le gana al ' + adj(S.su) + ': ' + SUELTO_POR_QUE[S.yo] + '. Arrancás con un punto más.'
+    : S.cruce === 'des'
+      ? 'Su juego ' + adj(S.su) + ' le gana al ' + adj(S.yo) + ': ' + SUELTO_POR_QUE[S.su] + '. Sus duelos vienen más fuertes.'
+      : 'Los dos juegan ' + adj(S.yo) + ': partido parejo.';
+  openCard(
+    '<div class="pv">' +
+      '<div class="tag">' + R.name + '</div>' +
+      '<h1>LA <em>PREVIA</em></h1>' +
+      '<div class="pv-vs">' +
+        lado(G.escudo ? escudoDe(G.escudo, 52) : '', G.club, S.yo) +
+        '<span class="pv-x">VS</span>' +
+        lado(R.eq ? escudoDe(escudoDeEquipo(R.eq), 52) : '', R.rival, S.su) +
+      '</div>' +
+      '<div class="pv-cruce c-' + S.cruce + '"><b>' + (S.cruce === 'ven' ? 'VENTAJA' : S.cruce === 'des' ? 'DESVENTAJA' : 'PAREJO') + '</b><span>' + tx + '</span></div>' +
+      '<div class="pv-st">' + stat('atk', 'ATAQUE', G.atk) + stat('def', 'DEFENSA', G.def) + '</div>' +
+      '<div class="pv-items"><span class="pv-rot">TUS ÍTEMS · AL AZAR</span><div>' +
+        Object.keys(G.items).map(k => '<span class="pv-it">' + icoItem(k) + '<b>' + ITEMS[k].corto + '</b>' +
+          (G.items[k] > 1 ? '<i>x' + G.items[k] + '</i>' : '') + '</span>').join('') +
+      '</div></div>' +
+      '<button class="cta n-verde" id="pvGo">' + ICO('pelota') + 'JUGAR EL PARTIDO</button>' +
+      '<button class="cta alt n-fantasma" id="pvBack">' + (G.dia ? 'VOLVER A LA FECHA' : 'VOLVER AL MENÚ') + '</button>' +
+    '</div>', 'card-previa');
+  $('pvGo').onclick = () => { closeCard(); startMatch(); };
+  $('pvBack').onclick = () => {
+    if(G.dia && typeof showPartidoDia === 'function'){ const f = G.dia.fecha; G.dia = null; showPartidoDia(f); }
+    else showMenu();
+  };
 }
 
 function showMarket(primeraVez){
@@ -20779,11 +20947,17 @@ function pdElegir(p){
     const k = lado.eq && PERFIL_EQUIPO[lado.eq.nm], P = k && PERFILES[k];
     return P ? '<span class="pd-perfil pf-' + k + '">' + P.nm + '</span>' : '';
   };
+  const cruce = (lado, otro) => {
+    if(!lado.eq || !otro.eq) return '';
+    const k = sueltoCruce(perfilDe(lado.eq.nm), perfilDe(otro.eq.nm));
+    return '<span class="pd-cruce c-' + k + '">' + (k === 'ven' ? 'VENTAJA' : k === 'des' ? 'DESVENTAJA' : 'PAREJO') + '</span>';
+  };
   const carta = (lado, cual) =>
     '<button class="pd-lado" data-lado="' + cual + '">' +
       '<span class="pd-lado-esc">' + pdEsc(lado, 84) + '</span>' +
       '<b>' + pdTxt(lado.club) + '</b>' +
       '<span class="pd-lado-cual">' + (cual === 'L' ? 'LOCAL' : 'VISITANTE') + '</span>' +
+      perfil(lado) + cruce(lado, cual === 'L' ? p.V : p.L) +
     '</button>';
   openCard(
     '<div class="pd pd-eleg">' +
@@ -20807,13 +20981,11 @@ function pdJugar(p, cual){
   G.club = yo.club;
   G.escudo = yo.eq ? escudoDeEquipo(yo.eq) : escudoRivalNuevo();
   newRun(false, true);
-  /* el rival real, en el nivel de mazo que le toca */
-  const base = RONDAS.find(r => r.lvl === (el.eq ? el.eq.lvl : 3)) || RONDAS[0];
-  G.copa[0] = Object.assign({}, base, { name:'PARTIDO DEL DÍA', rival:el.club, eq:el.eq || null });
-  G.ronda = 0;
-  G.escudoProx = null;
+  /* v332: el rival real con su perfil; la dificultad sale del cruce de
+     perfiles (LA PREVIA), no del nivel del club */
+  armarSuelto(el.eq || null, 'PARTIDO DEL DÍA', el.club);
   G.dia = { id:p.id, cual, fecha:PD.ver, x2:!!pdDestacados(PD.ver)[p.id], dest:pdDestacados(PD.ver)[p.id] || '', L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
-  showElegirItems();
+  showPrevia();
 }
 
 /* ---- el pitazo final (lo llama endMatch con G.dia) ---- */
