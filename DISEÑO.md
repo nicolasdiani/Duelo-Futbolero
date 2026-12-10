@@ -16786,3 +16786,19 @@ En compu las cartas no se agrandan (v324), así que el cursor del sorteo quedaba
 Sólo en `#estiloDesk`, bajo `html.desk`: el teléfono no cambia. Se eligió la A entre tres (blanco grueso, dorado, marco afuera). Probado (`plan-v329.js`): en 1366, 1920 y el iPad el cursor tiene 5px y la elegida 6px, en el teléfono sigue como antes, y en un sorteo de verdad con el mouse el cursor recorre la fila con el borde nuevo.
 
 Para volver atrás: tag `sorteo-antes-de-blanco` (= v328).
+
+## v330 · PARTIDO DEL DÍA: la fecha real como un prode
+
+Un modo nuevo en el menú: la fecha de la Liga Profesional con los partidos de verdad. Los datos salen de la API pública de ESPN (`site.api.espn.com/.../soccer/arg.1/scoreboard?dates=AAAAMM`, sin clave, la lee el navegador directo). Los partidos se agrupan en fechas: cuando un equipo se repite o cambia la fase empieza otra, y las que quedan muy chicas por postergados se suman a la de al lado. El título es la fase y los días («CLAUSURA 2026 · SEMIFINAL — 6 DIC»).
+
+- **La fecha:** escudos, hora argentina, estadio y estado (horario, en juego con el minuto, final con el resultado, postergado). Con ‹ › se mira cualquier fecha; en las puntas se trae otro mes.
+- **Qué se juega:** la **fecha actual** (la primera con algún partido sin cerrar) y la **anterior** (la última terminada), todos sus partidos, una sola vez cada uno. Elegís con cuál de los dos equipos jugás; el rival es el real, con su escudo y el nivel de mazo de su club.
+- **El partido:** el mismo de PARTIDO ÚNICO (ítems, vestuario, mesa), pero el empate vale: no hay penales, porque es un pronóstico.
+- **Puntos:** resultado exacto 3, ganador o empate 1, si no 0. Si el real ya terminó salen en el acto; si no, cuando termina. Se suman por fecha y por torneo.
+- **Dónde se guarda:** en el navegador (`localStorage` `df-prode-v1`). Sobrevive a cerrar el juego; no pasa a otro dispositivo (para eso haría falta login).
+
+En el menú es una franja verde debajo de CAMPEONATO; en pantallas bajas (vertical hasta 700 de alto, acostado hasta 500) pasa a ser un cuarto chip para no pisar el título. Todo el código está en un bloque propio y el estilo en `#estiloDia`; de lo demás sólo cambian el menú, `showMenu` (limpia `G.dia`) y `endMatch` (con `G.dia` va a `pdFin`).
+
+Probado (`plan-v330.js`, 19/19 con datos reales): el menú sin scroll en 6 tamaños, la fecha en teléfono y compu, que la anterior se juegue entera y la de dos atrás no, elegir equipo, el empate guardado, que no se pueda jugar dos veces y el +3 al instante. La prueba general sigue en 49/49 y las 31 pantallas del teléfono iguales a la base.
+
+Para volver atrás: tag `dia-antes-de-prode` (= v329).

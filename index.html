@@ -11580,6 +11580,94 @@ html.desk .board .cell.foco{border:5px solid #fff !important;box-shadow:0 0 0 2p
 html.desk .board .cell.elegida{border:6px solid #fff !important;box-shadow:inset 0 0 30px rgba(255,255,255,.35), 0 0 0 3px rgba(255,255,255,.75), 0 0 44px 10px rgba(255,255,255,.6) !important;z-index:5}
 html.desk .board .cell.apagada{opacity:.22}
 </style>
+<!-- PARTIDO DEL DÍA (v330): hoja propia, vale en LED y en clásico -->
+<style id="estiloDia">
+/* ================= PARTIDO DEL DÍA (v330) =================
+   La pantalla de la fecha, la de elegir equipo y la del final. Usa los colores
+   y letras del juego (sirve en LED y en clásico). La lista de partidos rueda
+   adentro de su caja: una fecha tiene 15 partidos y no entran en un teléfono. */
+.card-dia{width:100%;max-width:560px}
+.card-dia .pd{display:grid;gap:12px;text-align:center}
+.card-dia .pd h1{margin:0}
+.card-dia .pd-cargando,.card-dia .pd-nota{margin:8px 0;color:var(--dim);font-family:var(--txt)}
+.card-dia .pd-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.card-dia .pd-flecha{height:44px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25);color:var(--white);font:800 26px/1 var(--tit);cursor:pointer}
+.card-dia .pd-flecha:hover{border-color:var(--gold);color:var(--gold)}
+.card-dia .pd-tit{display:grid;gap:2px;min-width:0}
+.card-dia .pd-tor{font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:1.5px;color:var(--gold)}
+.card-dia .pd-tit b{font-family:var(--tit);font-weight:900;font-size:22px;letter-spacing:1px;line-height:1.05;color:var(--white)}
+.card-dia .pd-cual{font-family:var(--txt);font-size:11px;letter-spacing:2px;color:var(--dim)}
+.card-dia .pd-pts-fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card-dia .pd-pts-fila span{display:grid;gap:2px;padding:8px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.25);font-family:var(--txt);font-size:12px;color:var(--dim)}
+.card-dia .pd-pts-fila em{font-style:normal;font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:1.5px}
+.card-dia .pd-pts-fila b{font-family:var(--led, var(--tit));font-weight:900;font-size:26px;line-height:normal;color:var(--gold)}
+.card-dia .pd-lista{list-style:none;margin:0;padding:0 2px;display:grid;gap:6px;max-height:min(52vh, 460px);overflow-y:auto;text-align:left}
+.card-dia .pd-p{border:1px solid var(--line);border-radius:8px;background:rgba(7,18,13,.6);padding:8px 10px;display:grid;gap:6px}
+.card-dia .pd-p.jugado{border-color:rgba(245,200,66,.45)}
+.card-dia .pd-lin{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.card-dia .pd-eq{display:flex;align-items:center;gap:7px;min-width:0;font-family:var(--tit);font-weight:800;font-size:14px;letter-spacing:.5px;color:var(--white)}
+.card-dia .pd-eq > span:not(.pd-esc-gen){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-dia .pd-eq.vis{justify-content:flex-end;text-align:right}
+.card-dia .pd-eq svg,.card-dia .pd-eq img{width:auto !important;height:26px !important;flex:0 0 auto}
+.card-dia .pd-esc-gen{flex:0 0 26px;height:26px;border-radius:6px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:10px}
+.card-dia .pd-mid{display:grid;justify-items:center;gap:1px;min-width:64px}
+.card-dia .pd-hora,.card-dia .pd-res{font-family:var(--led, var(--tit));font-weight:900;font-size:20px;line-height:normal;color:var(--white)}
+.card-dia .pd-res i{font-style:normal;color:var(--dim);margin:0 4px}
+.card-dia .pd-res.vivo{color:var(--green)}
+.card-dia .pd-est{font-family:var(--tit);font-weight:800;font-size:10px;letter-spacing:1px;color:var(--dim)}
+.card-dia .pd-est.fin{color:var(--dim)} .card-dia .pd-est.vivo{color:var(--green)}
+.card-dia .pd-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-dia .pd-cancha{font-family:var(--txt);font-size:11.5px;color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.card-dia .pd-tu{font-family:var(--txt);font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-dia .pd-tu b{font-family:var(--tit);font-weight:900;font-size:14px;color:var(--white)}
+.card-dia .pd-tu.nojug{opacity:.6}
+.card-dia .pd-pend{font-style:normal;color:var(--dim)}
+.card-dia .pd-pts{font-style:normal;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:.5px;padding:2px 7px;border-radius:4px;border:1px solid}
+.card-dia .pd-pts.p3{color:#140c00;background:var(--gold);border-color:var(--gold)}
+.card-dia .pd-pts.p1{color:var(--green);border-color:rgba(61,220,107,.6)}
+.card-dia .pd-pts.p0{color:var(--dim);border-color:var(--line)}
+.card-dia .pd-jugar{min-height:34px;padding:0 16px;border-radius:6px;border:0;background:var(--green);color:#03140a;font-family:var(--tit);font-weight:900;font-size:13px;letter-spacing:1.5px;cursor:pointer}
+.card-dia .pd-jugar:hover{filter:brightness(1.1)}
+.card-dia .pd-reglas{margin:0;font-family:var(--txt);font-size:12.5px;color:var(--dim)}
+.card-dia .pd-reglas b{color:var(--white);font-weight:600}
+/* elegir equipo */
+.card-dia .pd-info{margin:0;font-family:var(--txt);font-size:13px;color:var(--dim)}
+.card-dia .pd-info b{color:var(--white)}
+.card-dia .pd-lados{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.card-dia .pd-lado{display:grid;justify-items:center;gap:8px;padding:16px 8px;border:1px solid var(--line);border-radius:10px;background:rgba(7,18,13,.7);color:var(--white);cursor:pointer;font:inherit}
+.card-dia .pd-lado:hover{border-color:var(--gold);background:rgba(245,200,66,.08)}
+.card-dia .pd-lado-esc svg,.card-dia .pd-lado-esc img{width:auto !important;height:84px !important;display:block}
+.card-dia .pd-lado-esc .pd-esc-gen{width:84px;height:84px;font-size:24px}
+.card-dia .pd-lado b{font-family:var(--tit);font-weight:900;font-size:18px;letter-spacing:1px}
+.card-dia .pd-lado-cual{font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:2px;color:var(--dim)}
+.card-dia .pd-vs{font-family:var(--tit);font-weight:800;font-size:18px;color:var(--gold)}
+@media (max-width:380px){
+  .card-dia .pd-eq{font-size:12.5px;gap:5px}
+  .card-dia .pd-eq svg,.card-dia .pd-eq img{height:22px !important}
+  .card-dia .pd-mid{min-width:52px}
+  .card-dia .pd-hora,.card-dia .pd-res{font-size:17px}
+  .card-dia .pd-lado-esc svg,.card-dia .pd-lado-esc img{height:64px !important}
+}
+/* el botón del menú: una franja debajo de CAMPEONATO */
+.mm-dia{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;box-sizing:border-box;border-radius:10px;
+  border:1px solid rgba(61,220,107,.55);background:rgba(7,30,18,.78);color:var(--white);cursor:pointer;text-align:left;font:inherit}
+.mm-dia:hover{border-color:var(--green)}
+.mm-dia .mm-dia-ico{flex:0 0 auto;font-size:22px;line-height:1}
+.mm-dia .mm-dia-txt{display:grid;gap:1px;min-width:0;flex:1}
+.mm-dia b{font-family:var(--tit);font-weight:900;font-size:15px;letter-spacing:1.5px;color:var(--green)}
+.mm-dia small{font-family:var(--txt);font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-dia i{font-style:normal;font-family:var(--tit);font-weight:900;font-size:12px;letter-spacing:1px;color:#03140a;background:var(--green);border-radius:5px;padding:5px 9px}
+/* En pantallas bajas la franja no entra sin pisar el título: pasa a ser el cuarto chip */
+.mm-chip-dia{display:none !important}
+@media (orientation:portrait) and (max-height:700px), (orientation:landscape) and (max-height:500px){
+  html:not(.desk) .mm-dia{display:none}
+  html:not(.desk) .mm-chip-dia{display:flex !important}
+  html:not(.desk) .mm-chips:has(.mm-chip-dia){grid-template-columns:repeat(4,1fr)}
+}
+.mm-chip-dia svg, .mm-chip-dia .ic, .mm-chip-dia .mm-c-nm{color:var(--green) !important}
+.card-dia .pd-fin-pts{margin:0;font-family:var(--txt);font-size:14px;color:var(--white);display:flex;align-items:center;justify-content:center;gap:8px}
+.card-dia .pd-fin-pts .pd-pts{font-size:15px;padding:4px 10px}
+</style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
 /* ?efectos=siempre: los «+1 ⚡ o -1 ❤» en todas las cartas, como hasta la v304. */
@@ -13576,7 +13664,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 329;
+const VERSION = 330;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -18399,6 +18487,8 @@ async function endMatch(){
   render();
   await wait(500);
 
+  /* PARTIDO DEL DÍA (v330): el resultado es el pronóstico, empate incluido */
+  if(G.dia) return pdFin();
   if(G.gU === G.gC){ return penalShootout(); }
   if(G.gU > G.gC) return matchWon();
   return matchLost();
@@ -19774,6 +19864,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 }
 
 function showMenu(){
+  G.dia = null;   // PARTIDO DEL DÍA (v330): al volver al menú se sale del modo
   const logo = ARTSRC('logo');
   const fondo = ARTSRC('cancha');   // el estadio desde arriba, ahora a sangre
 
@@ -19809,7 +19900,13 @@ function showMenu(){
           '</span>' +
           '<span class="i-brillo"></span>' +
         '</button>' +
+        /* PARTIDO DEL DÍA (v330): la fecha real de la Liga Profesional, como un prode */
+        '<button class="mm-dia" data-menu="dia">' + ICO('pelota') +
+          '<span class="mm-dia-txt"><b>PARTIDO DEL DÍA</b><small>La fecha real: jugala y sumá puntos</small></span><i>NUEVO</i>' +
+        '</button>' +
         '<div class="mm-chips">' +
+          /* PARTIDO DEL DÍA en pantallas bajas: un chip más en vez de la franja (v330) */
+          '<button class="mm-chip mm-chip-dia" data-menu="dia">' + ICO('pelota') + '<span class="mm-c-nm">PARTIDO<br>DEL DÍA</span></button>' +
           '<button class="mm-chip" data-menu="unico">' +
             ICO('pelota') + '<span class="mm-c-nm">PARTIDO<br>ÚNICO</span>' +
           '</button>' +
@@ -19838,6 +19935,7 @@ function showMenu(){
       if(op === 'campeonato' || op === 'unico'){ G.formato = op; showStart(); }
       else if(op === 'duelo')     { showStart(true); }
       else if(op === 'penales')   { showPenalesSolos(); }
+      else if(op === 'dia')       { showPartidoDia('hoy'); }
       else if(op === 'opciones')  { showOpciones(); }
       else if(op === 'creditos')  { showCreditos(); }
       else if(op === 'instalar')  { instalarJuego(); }
@@ -20168,6 +20266,317 @@ function startMatch(){
   aviso('');
   say('— ' + R.name + ' — ' + G.club + ' vs ' + R.rival + ' —', 'big');
   render();
+}
+
+/* ================= PARTIDO DEL DÍA (v330) =================
+   La fecha real de la Liga Profesional, para jugarla como un prode. Los
+   partidos salen de la API pública de ESPN (la lee el navegador directo, sin
+   clave): por mes (?dates=AAAAMM) y se agrupan en fechas. Cada partido se
+   juega **una sola vez** —elegís con cuál de los dos equipos— y tu resultado
+   queda como pronóstico. Cuando el partido real termina se compara: resultado
+   exacto 3 puntos, ganador (o empate) 1, si no 0. Se suma por fecha y por
+   torneo.
+
+   · Todo vive en este bloque y en #estiloDia. De lo demás del juego sólo se
+     toca: el botón del menú, el final del partido (con G.dia no hay penales:
+     el empate vale) y showMenu, que limpia G.dia.
+   · Lo jugado se guarda en este navegador (localStorage 'df-prode-v1'):
+     sobrevive a cerrar el juego; no pasa a otro teléfono ni a otra compu.
+   · Para volver atrás: tag `dia-antes-de-prode`. */
+const PD_API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?limit=200&dates=';
+const PD_TZ = 'America/Argentina/Buenos_Aires';
+const PD_CLAVE = 'df-prode-v1';
+/* ESPN (id del equipo) → nuestros clubes, con su escudo real y su perfil. */
+const PD_CLUB = {
+  9739:'ALDOSIVI', 3:'ARGENTINOS', 9785:'TUCUMÁN', 235:'BANFIELD', 10060:'BARRACAS', 4:'BELGRANO', 5:'BOCA',
+  11989:'C. CÓRDOBA', 8950:'DEFENSA', 17702:'RIESTRA', 8:'ESTUDIANTES', 19685:'EST. RÍO IV', 11972:'GIMNASIA MZA',
+  9:'GIMNASIA LP', 10:'HURACÁN', 11:'INDEPENDIENTE', 9744:'I. RIVADAVIA', 2975:'INSTITUTO', 12:'LANÚS',
+  14:'NEWELL\'S', 7764:'PLATENSE', 15:'RACING', 16:'RIVER', 17:'CENTRAL', 18:'SAN LORENZO', 10158:'SARMIENTO',
+  19:'TALLERES', 7767:'TIGRE', 20:'UNIÓN', 21:'VÉLEZ'
+};
+const PD_FASE = { 'round-of-16':'Octavos', 'quarterfinals':'Cuartos', 'semifinals':'Semifinal', 'final':'Final' };
+const PD = { meses:{}, fechas:[], cargando:null, error:null, ver:null };
+
+/* ---- lo guardado ---- */
+function pdLeer(){ try{ return JSON.parse(localStorage.getItem(PD_CLAVE)) || { partidos:{} }; }catch(e){ return { partidos:{} }; } }
+function pdGuardar(d){ try{ localStorage.setItem(PD_CLAVE, JSON.stringify(d)); }catch(e){} }
+/* 3 exacto · 1 ganador o empate · 0 */
+function pdPuntos(p, r){
+  if(!p || !r) return null;
+  if(p.gL === r.gL && p.gV === r.gV) return 3;
+  return Math.sign(p.gL - p.gV) === Math.sign(r.gL - r.gV) ? 1 : 0;
+}
+
+/* ---- los partidos de ESPN ---- */
+function pdTorneo(slug, year){
+  const base = slug.split('---')[0].replace('torneo-', '');
+  const t = base.charAt(0).toUpperCase() + base.slice(1);
+  const f = slug.split('---')[1];
+  return { clave:year + '-' + base, nombre:t + ' ' + year, fase:f ? (PD_FASE[f] || f.replace(/-/g, ' ')) : '' };
+}
+function pdPartido(e){
+  const c = e.competitions[0];
+  const lado = h => {
+    const k = c.competitors.find(x => x.homeAway === h) || c.competitors[h === 'home' ? 0 : 1];
+    const club = PD_CLUB[k.team.id];
+    const eq = club ? EQUIPOS.find(x => x.nm === club) : null;
+    return { id:k.team.id, club:club || (k.team.shortDisplayName || k.team.displayName).trim().toUpperCase(), eq, gol:k.score != null ? +k.score : null };
+  };
+  const st = e.status.type;
+  const T = pdTorneo(e.season.slug || '', e.season.year);
+  return { id:e.id, cuando:new Date(e.date), slug:e.season.slug || '', torneo:T,
+    estadio:(c.venue || e.venue || {}).fullName || '', ciudad:((c.venue || {}).address || {}).city || '',
+    estado:st.state, terminado:!!st.completed, detalle:e.status.displayClock || st.shortDetail || '',
+    L:lado('home'), V:lado('away') };
+}
+async function pdMes(ym){
+  if(PD.meses[ym]) return PD.meses[ym];
+  const r = await fetch(PD_API + ym, { cache:'no-store' });
+  if(!r.ok) throw new Error('ESPN respondió ' + r.status);
+  const j = await r.json();
+  return (PD.meses[ym] = (j.events || []).map(pdPartido));
+}
+/* Fechas: un equipo juega una vez por fecha, así que cuando un equipo se
+   repite (o cambia la fase) empieza la siguiente. Las que quedan muy chicas
+   (partidos postergados) se suman a la de al lado. */
+function pdAgrupar(partidos){
+  const vistos = new Set(), ps = partidos.filter(p => !vistos.has(p.id) && vistos.add(p.id)).sort((a, b) => a.cuando - b.cuando);
+  const fechas = []; let cur = null;
+  for(const p of ps){
+    if(!cur || cur.slug !== p.slug || cur.eq.has(p.L.id) || cur.eq.has(p.V.id)){ cur = { slug:p.slug, eq:new Set(), p:[] }; fechas.push(cur); }
+    cur.eq.add(p.L.id); cur.eq.add(p.V.id); cur.p.push(p);
+  }
+  for(let i = fechas.length - 1; i >= 0; i--){
+    const f = fechas[i];
+    if(f.p.length >= 4 || !/^torneo-/.test(f.slug)) continue;
+    const ant = fechas[i - 1], sig = fechas[i + 1];
+    const dAnt = ant && ant.slug === f.slug ? f.p[0].cuando - ant.p[ant.p.length - 1].cuando : Infinity;
+    const dSig = sig && sig.slug === f.slug ? sig.p[0].cuando - f.p[f.p.length - 1].cuando : Infinity;
+    const destino = dAnt <= dSig ? ant : sig;
+    if(!destino || destino.slug !== f.slug) continue;
+    destino.p = destino.p.concat(f.p).sort((a, b) => a.cuando - b.cuando);
+    fechas.splice(i, 1);
+  }
+  return fechas.map(f => ({ slug:f.slug, torneo:f.p[0].torneo, p:f.p, desde:f.p[0].cuando, hasta:f.p[f.p.length - 1].cuando,
+    clave:f.p[0].id + '-' + f.p.length }));
+}
+const pdMesStr = d => { const x = new Date(d.toLocaleString('en-US', { timeZone:PD_TZ })); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0'); };
+const pdMasMes = (ym, n) => { const d = new Date(+ym.slice(0, 4), +ym.slice(4) - 1 + n, 1); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0'); };
+async function pdCargar(desdeYm, hastaYm){
+  const ms = []; for(let m = desdeYm; m <= hastaYm; m = pdMasMes(m, 1)) ms.push(m);
+  const todos = (await Promise.all(ms.map(pdMes))).flat();
+  PD.fechas = pdAgrupar(Object.values(PD.meses).flat());
+  PD.desde = Object.keys(PD.meses).sort()[0]; PD.hasta = Object.keys(PD.meses).sort().pop();
+  return todos;
+}
+/* La fecha actual es la que sigue a la última que terminó entera: la primera
+   con algún partido sin cerrar (sin jugar o en juego). Un postergado viene
+   cerrado ('post') aunque no tenga resultado, así no frena la cuenta. Si se
+   terminó la temporada, la última. */
+const pdCerrada = f => f.p.every(p => p.estado === 'post');
+function pdFechaActual(){
+  const i = PD.fechas.findIndex(f => !pdCerrada(f));
+  return i >= 0 ? i : PD.fechas.length - 1;
+}
+/* Se juegan dos fechas enteras: la anterior (la última terminada) y la actual.
+   Cualquier partido de esas dos, haya empezado o no, mientras no lo hayas jugado. */
+function pdJugable(i){ const a = pdFechaActual(); return i === a || i === a - 1; }
+const pdPostergado = p => p.estado === 'post' && !p.terminado;
+/* Anota en lo guardado el resultado real de lo que ya terminó, para que los
+   puntos queden aunque después no se vuelva a cargar ese mes. */
+function pdActualizarReales(){
+  const d = pdLeer(); let cambio = false;
+  Object.values(PD.meses).flat().forEach(p => {
+    const g = d.partidos[p.id];
+    if(g && p.terminado && !g.real){ g.real = { gL:p.L.gol, gV:p.V.gol }; g.puntos = pdPuntos(g, g.real); cambio = true; }
+  });
+  if(cambio) pdGuardar(d);
+  return d;
+}
+function pdTotales(d, fecha){
+  let fechaPts = 0, fechaJug = 0, fechaFin = 0;
+  if(fecha) fecha.p.forEach(p => { const g = d.partidos[p.id]; if(g){ fechaJug++; if(g.puntos != null){ fechaPts += g.puntos; fechaFin++; } } });
+  const torneos = {};
+  Object.values(d.partidos).forEach(g => { if(g.puntos != null){ const t = torneos[g.torneo] || (torneos[g.torneo] = { nombre:g.torneoNombre, pts:0, n:0 }); t.pts += g.puntos; t.n++; } });
+  return { fechaPts, fechaJug, fechaFin, torneos };
+}
+
+/* ---- textos ---- */
+const pdFmt = (d, o) => new Intl.DateTimeFormat('es-AR', Object.assign({ timeZone:PD_TZ }, o)).format(d);
+const pdHora = d => pdFmt(d, { hour:'2-digit', minute:'2-digit', hour12:false });
+const pdDia = d => pdFmt(d, { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '').toUpperCase();
+function pdTituloFecha(f){
+  const T = f.torneo, a = pdFmt(f.desde, { day:'numeric', month:'short' }).replace('.', ''), b = pdFmt(f.hasta, { day:'numeric', month:'short' }).replace('.', '');
+  return { tor:T.nombre.toUpperCase() + (T.fase ? ' · ' + T.fase.toUpperCase() : ''), dias:(a === b ? a : a + ' al ' + b).toUpperCase() };
+}
+const pdEsc = (lado, size) => lado.eq ? escudoDe(escudoDeEquipo(lado.eq), size) : '<span class="pd-esc-gen">' + lado.club.slice(0, 2) + '</span>';
+const pdTxt = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+/* ---- la pantalla de la fecha ---- */
+async function showPartidoDia(irA){
+  G.dia = null;
+  openCard('<div class="pd"><div class="tag">PARTIDO DEL DÍA</div><h1>LA <em>FECHA</em></h1>' +
+    '<p class="pd-cargando">Buscando los partidos de la Liga Profesional…</p></div>', 'card-dia');
+  try{
+    if(!PD.fechas.length){ const hoy = pdMesStr(new Date()); await pdCargar(pdMasMes(hoy, -1), pdMasMes(hoy, 1)); }
+    PD.error = null;
+  }catch(e){ PD.error = e.message || String(e); }
+  if(PD.ver == null || irA === 'hoy') PD.ver = PD.fechas.length ? pdFechaActual() : 0;
+  if(typeof irA === 'number') PD.ver = irA;
+  pdPintar();
+}
+async function pdMover(dir){
+  let i = PD.ver + dir;
+  /* en las puntas, se trae un mes más */
+  try{
+    if(i < 0){ const antes = PD.fechas.length; await pdCargar(pdMasMes(PD.desde, -1), pdMasMes(PD.desde, -1)); i = PD.fechas.length - antes - 1; }
+    else if(i >= PD.fechas.length){ await pdCargar(pdMasMes(PD.hasta, 1), pdMasMes(PD.hasta, 1)); }
+  }catch(e){}
+  PD.ver = Math.max(0, Math.min(PD.fechas.length - 1, i));
+  pdPintar();
+}
+function pdPintar(){
+  if(PD.error && !PD.fechas.length){
+    openCard('<div class="pd"><div class="tag">PARTIDO DEL DÍA</div><h1>LA <em>FECHA</em></h1>' +
+      '<p class="pd-nota">No pudimos traer los partidos de hoy. Revisá la conexión y probá de nuevo.</p>' +
+      '<button class="cta n-verde" id="pdOtra">PROBAR DE NUEVO</button>' +
+      '<button class="cta alt n-fantasma" id="pdVolver">VOLVER AL MENÚ</button></div>', 'card-dia');
+    $('pdOtra').onclick = () => { PD.meses = {}; PD.fechas = []; showPartidoDia('hoy'); };
+    $('pdVolver').onclick = () => showMenu();
+    return;
+  }
+  const f = PD.fechas[PD.ver];
+  const d = pdActualizarReales();
+  const tot = pdTotales(d, f);
+  const actual = pdFechaActual();
+  const jugable = pdJugable(PD.ver);
+  const filas = f ? f.p.map(p => {
+    const g = d.partidos[p.id];
+    const centro = pdPostergado(p) ? '<b class="pd-hora">—</b><span class="pd-est">' + pdTxt((p.detalle || 'POSTERGADO').toUpperCase()) + '</span>'
+      : p.estado === 'post' ? '<b class="pd-res">' + p.L.gol + '<i>-</i>' + p.V.gol + '</b><span class="pd-est fin">FINAL</span>'
+      : p.estado === 'in' ? '<b class="pd-res vivo">' + (p.L.gol ?? 0) + '<i>-</i>' + (p.V.gol ?? 0) + '</b><span class="pd-est vivo">' + pdTxt(p.detalle || 'EN JUEGO') + '</span>'
+      : '<b class="pd-hora">' + pdHora(p.cuando) + '</b><span class="pd-est">' + pdDia(p.cuando) + '</span>';
+    let tu = '';
+    if(g){
+      const pts = g.puntos;
+      tu = '<span class="pd-tu">TU PARTIDO <b>' + g.gL + '-' + g.gV + '</b>' +
+        (pts == null ? '<em class="pd-pend">esperando el real</em>' : '<em class="pd-pts p' + pts + '">+' + pts + (pts === 1 ? ' punto' : ' puntos') + '</em>') + '</span>';
+    } else if(jugable && !pdPostergado(p)){
+      tu = '<button class="pd-jugar" data-pd="' + p.id + '">JUGAR</button>';
+    } else {
+      tu = '<span class="pd-tu nojug">No lo jugaste</span>';
+    }
+    return '<li class="pd-p' + (g ? ' jugado' : '') + '">' +
+      '<div class="pd-lin">' +
+        '<span class="pd-eq loc">' + pdEsc(p.L, 26) + '<span>' + pdTxt(p.L.club) + '</span></span>' +
+        '<span class="pd-mid">' + centro + '</span>' +
+        '<span class="pd-eq vis"><span>' + pdTxt(p.V.club) + '</span>' + pdEsc(p.V, 26) + '</span>' +
+      '</div>' +
+      '<div class="pd-sub"><span class="pd-cancha">' + pdTxt(p.estadio || '') + '</span>' + tu + '</div>' +
+    '</li>';
+  }).join('') : '';
+  const tit = f ? pdTituloFecha(f) : { tor:'', dias:'' };
+  const torneo = f && tot.torneos[f.torneo.clave];
+  openCard(
+    '<div class="pd">' +
+      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="pd-nav">' +
+        '<button class="pd-flecha" id="pdAnt" aria-label="Fecha anterior">‹</button>' +
+        '<div class="pd-tit"><span class="pd-tor">' + pdTxt(tit.tor) + '</span><b>' + pdTxt(tit.dias) + '</b>' +
+          '<span class="pd-cual">' + (PD.ver === actual ? 'FECHA ACTUAL' : PD.ver === actual - 1 ? 'FECHA ANTERIOR' : PD.ver < actual ? 'FECHA JUGADA' : 'PRÓXIMA FECHA') + (jugable ? ' · SE JUEGA' : '') + '</span></div>' +
+        '<button class="pd-flecha" id="pdSig" aria-label="Fecha siguiente">›</button>' +
+      '</div>' +
+      '<div class="pd-pts-fila">' +
+        '<span><em>ESTA FECHA</em><b>' + tot.fechaPts + '</b> pts · ' + tot.fechaJug + ' de ' + (f ? f.p.length : 0) + ' jugados</span>' +
+        '<span><em>' + pdTxt(f ? f.torneo.nombre.toUpperCase() : 'TORNEO') + '</em><b>' + (torneo ? torneo.pts : 0) + '</b> pts</span>' +
+      '</div>' +
+      (f ? '<ul class="pd-lista">' + filas + '</ul>' : '<p class="pd-nota">No hay partidos cargados para esta fecha.</p>') +
+      '<p class="pd-reglas">Cada partido se juega una vez. Cuando termina el real: <b>resultado exacto 3</b>, <b>ganador o empate 1</b>.</p>' +
+      '<button class="cta alt n-fantasma" id="pdVolver">VOLVER AL MENÚ</button>' +
+    '</div>', 'card-dia');
+  $('pdAnt').onclick = () => pdMover(-1);
+  $('pdSig').onclick = () => pdMover(1);
+  $('pdVolver').onclick = () => showMenu();
+  document.querySelectorAll('.pd-jugar').forEach(b => b.onclick = () => {
+    const p = f.p.find(x => x.id === b.dataset.pd);
+    if(p) pdElegir(p);
+  });
+}
+
+/* ---- con quién jugás ---- */
+function pdElegir(p){
+  const perfil = lado => {
+    const k = lado.eq && PERFIL_EQUIPO[lado.eq.nm], P = k && PERFILES[k];
+    return P ? '<span class="pd-perfil pf-' + k + '">' + P.nm + '</span>' : '';
+  };
+  const carta = (lado, cual) =>
+    '<button class="pd-lado" data-lado="' + cual + '">' +
+      '<span class="pd-lado-esc">' + pdEsc(lado, 84) + '</span>' +
+      '<b>' + pdTxt(lado.club) + '</b>' +
+      '<span class="pd-lado-cual">' + (cual === 'L' ? 'LOCAL' : 'VISITANTE') + '</span>' +
+    '</button>';
+  openCard(
+    '<div class="pd pd-eleg">' +
+      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<h1>¿CON QUIÉN <em>JUGÁS?</em></h1>' +
+      '<p class="pd-info">' + pdDia(p.cuando) + ' · ' + pdHora(p.cuando) + ' · ' + pdTxt(p.estadio) + '</p>' +
+      '<div class="pd-lados">' + carta(p.L, 'L') + '<span class="pd-vs">VS</span>' + carta(p.V, 'V') + '</div>' +
+      '<p class="pd-reglas">Lo jugás <b>una sola vez</b>: tu resultado queda como pronóstico del partido real.</p>' +
+      '<button class="cta alt n-fantasma" id="pdVolverF">VOLVER A LA FECHA</button>' +
+    '</div>', 'card-dia');
+  document.querySelectorAll('.pd-lado').forEach(b => b.onclick = () => pdJugar(p, b.dataset.lado));
+  $('pdVolverF').onclick = () => pdPintar();
+}
+
+/* ---- jugar: un partido único contra el rival real ---- */
+function pdJugar(p, cual){
+  if(pdLeer().partidos[p.id] || !pdJugable(PD.ver)) return pdPintar();   // ya jugado, o fuera de las dos fechas
+  const yo = cual === 'L' ? p.L : p.V, el = cual === 'L' ? p.V : p.L;
+  G.formato = 'unico'; G.modo = 'campeonato';
+  G.club = yo.club;
+  G.escudo = yo.eq ? escudoDeEquipo(yo.eq) : escudoRivalNuevo();
+  newRun(false, true);
+  /* el rival real, en el nivel de mazo que le toca */
+  const base = RONDAS.find(r => r.lvl === (el.eq ? el.eq.lvl : 3)) || RONDAS[0];
+  G.copa[0] = Object.assign({}, base, { name:'PARTIDO DEL DÍA', rival:el.club, eq:el.eq || null });
+  G.ronda = 0;
+  G.escudoProx = null;
+  G.dia = { id:p.id, cual, fecha:PD.ver, L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
+  showElegirItems();
+}
+
+/* ---- el pitazo final (lo llama endMatch con G.dia) ---- */
+async function pdFin(){
+  const dia = G.dia;
+  const gL = dia.cual === 'L' ? G.gU : G.gC, gV = dia.cual === 'L' ? G.gC : G.gU;
+  const d = pdLeer();
+  const p = Object.values(PD.meses).flat().find(x => x.id === dia.id);
+  if(!d.partidos[dia.id]){
+    d.partidos[dia.id] = { gL, gV, cual:dia.cual, L:dia.L, V:dia.V, torneo:dia.torneo, torneoNombre:dia.torneoNombre, cuando:dia.cuando, jugado:new Date().toISOString() };
+    if(p && p.terminado){ d.partidos[dia.id].real = { gL:p.L.gol, gV:p.V.gol }; d.partidos[dia.id].puntos = pdPuntos(d.partidos[dia.id], d.partidos[dia.id].real); }
+    pdGuardar(d);
+  }
+  const g = d.partidos[dia.id];
+  G.phase = 'lost';
+  const gane = G.gU > G.gC, empate = G.gU === G.gC;
+  openCard(
+    '<div class="pd pd-fin">' +
+      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="final-tit ' + (gane ? 'pasa' : empate ? '' : 'perdio') + '">' + (gane ? 'GANASTE' : empate ? 'EMPATASTE' : 'PERDISTE') + '</div>' +
+      marcadorFinal(G.copa[0].rival, false) +
+      '<p class="pd-info">Tu pronóstico: <b>' + pdTxt(dia.L) + ' ' + gL + ' - ' + gV + ' ' + pdTxt(dia.V) + '</b></p>' +
+      (g.real
+        ? '<p class="pd-info">El real terminó: <b>' + pdTxt(dia.L) + ' ' + g.real.gL + ' - ' + g.real.gV + ' ' + pdTxt(dia.V) + '</b></p>' +
+          '<p class="pd-fin-pts"><em class="pd-pts p' + g.puntos + '">+' + g.puntos + (g.puntos === 1 ? ' punto' : ' puntos') + '</em> ' +
+          (g.puntos === 3 ? '¡Resultado exacto!' : g.puntos === 1 ? 'Acertaste quién ganó' : 'Esta vez no') + '</p>'
+        : '<p class="pd-reglas">El partido real se juega el ' + pdDia(new Date(dia.cuando)) + ' a las ' + pdHora(new Date(dia.cuando)) +
+          '. Cuando termine, se compara: <b>exacto 3</b>, <b>ganador o empate 1</b>.</p>') +
+      '<button class="cta n-verde" id="pdVerFecha">VER LA FECHA</button>' +
+      '<button class="cta alt n-fantasma" id="pdMenu">VOLVER AL MENÚ</button>' +
+    '</div>', 'card-dia');
+  G.dia = null;
+  $('pdVerFecha').onclick = () => showPartidoDia(dia.fecha);
+  $('pdMenu').onclick = () => showMenu();
 }
 
 render();
