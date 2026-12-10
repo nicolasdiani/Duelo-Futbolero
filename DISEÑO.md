@@ -16802,3 +16802,20 @@ En el menú es una franja verde debajo de CAMPEONATO; en pantallas bajas (vertic
 Probado (`plan-v330.js`, 19/19 con datos reales): el menú sin scroll en 6 tamaños, la fecha en teléfono y compu, que la anterior se juegue entera y la de dos atrás no, elegir equipo, el empate guardado, que no se pueda jugar dos veces y el +3 al instante. La prueba general sigue en 49/49 y las 31 pantallas del teléfono iguales a la base.
 
 Para volver atrás: tag `dia-antes-de-prode` (= v329).
+
+## v331 · PARTIDO DEL DÍA: destacados, fechas de prueba, resultados y compartir
+
+Sobre la sección de la v330:
+
+- **Dos destacados por fecha, valen doble** (exacto 6, ganador 2). Se eligen en este orden: los clásicos (Superclásico, Avellaneda, Rosarino, San Lorenzo–Huracán, Platense, Cordobés, Mendocino, del Sur, Platense–Tigre), el choque de punteros (1.° a 3.° de su zona los dos), los grandes, y si falta, el mejor partido por tabla. La tabla se arma con lo jugado **antes** de la fecha, así los destacados no cambian mientras se juega. En semis y final, los partidos de la ronda. Van primeros en la lista, con borde y cinta dorada («★ SUPERCLÁSICO ×2»).
+- **Fechas fijas para probar:** el Clausura terminó, así que el juego hace de cuenta que es el 5/11/2026 (`PD_HOY_FIJO`). Se juegan enteras la última fecha regular (5 al 8 nov) y la anterior (30 oct al 2 nov). `?hoy=AAAA-MM-DD` mueve el día (lo posterior se ve sin jugar); `?hoy=real` usa el de verdad. Una franja punteada avisa el MODO PRUEBA.
+- **Resultado tapado hasta jugar:** en las fechas que se juegan, el real se ve «? - ?» hasta que jugás ese partido; se destapa en el final y en la lista.
+- **Guardado por sesión** (`sessionStorage`): dura mientras el juego está abierto (recargar no lo borra) y se borra al cerrarlo. Sin login por ahora. Lo que la v330 guardaba en `localStorage` se limpia.
+- **Con la fecha entera jugada** aparecen VER MIS RESULTADOS y COMPARTIR (antes, un botón apagado con el contador «14 de 15»).
+  - **TU FECHA VS LA REAL:** puntos, exactos, ganadores y errados arriba, y una tabla VOS · REAL · PTS en el orden de la fecha (se eligió la A entre tabla, dos marcadores y agrupado).
+  - **Compartir:** un texto para WhatsApp con cada resultado, el real, los puntos y el total; usa el cartel de compartir del sistema o WhatsApp, y se puede copiar.
+- La tarjeta de la fecha entra siempre en la pantalla: rueda sólo la lista. En compu la lista va en dos columnas y `deskEncajar` no la achica.
+
+Probado: `plan-v331.js` (38), `plan-v331-sesion.js` (9), `plan-v332.js` (21), `plan-v330.js` con `?hoy=real` (19), la general 49/49 y las pantallas del teléfono iguales a la base.
+
+Para volver atrás: tag `prode-antes-de-destacados` (= v330).

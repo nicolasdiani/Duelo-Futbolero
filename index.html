@@ -11667,6 +11667,75 @@ html.desk .board .cell.apagada{opacity:.22}
 .mm-chip-dia svg, .mm-chip-dia .ic, .mm-chip-dia .mm-c-nm{color:var(--green) !important}
 .card-dia .pd-fin-pts{margin:0;font-family:var(--txt);font-size:14px;color:var(--white);display:flex;align-items:center;justify-content:center;gap:8px}
 .card-dia .pd-fin-pts .pd-pts{font-size:15px;padding:4px 10px}
+/* v331: destacados y modo prueba */
+.card-dia .pd-p{position:relative}
+.card-dia .pd-p.destacado{border-color:var(--gold);background:linear-gradient(180deg, rgba(245,200,66,.12), rgba(7,18,13,.6) 60%);box-shadow:0 0 0 1px rgba(245,200,66,.35)}
+.card-dia .pd-dest{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;background:var(--gold);color:#140c00;
+  font-family:var(--tit);font-weight:900;font-size:11px;letter-spacing:1px;line-height:1.5;white-space:nowrap}
+.card-dia .pd-dest b{font-weight:900;padding-left:6px;border-left:1px solid rgba(20,12,0,.35)}
+.card-dia .pd-dest-fila{display:flex;justify-content:center}
+.card-dia .pd-dest-fila .pd-dest{font-size:13px;padding:4px 12px}
+.card-dia .pd-prueba{justify-self:center;padding:3px 10px;border:1px dashed var(--gold);border-radius:4px;color:var(--gold);font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:1.5px}
+/* la tarjeta de la fecha nunca pasa del alto: rueda sólo la lista */
+.card.card-dia{display:flex;flex-direction:column;overflow:hidden}
+.card-dia > .pd{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.card-dia > .pd > *{flex-shrink:0}
+.card-dia > .pd > .pd-lista{flex:0 1 auto;min-height:110px;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+.card-dia .pd-prueba{align-self:center}
+/* compu: la fecha en dos columnas, más grande (deskEncajar no la toca) */
+html.desk .card.card-dia:has(.pd-lista){max-width:min(1060px, 94vw);max-height:calc(100dvh - var(--ftH, 40px) - 40px);zoom:1}
+html.desk .card-dia > .pd > .pd-lista{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+html.desk .card-dia .pd-eq{font-size:16px}
+html.desk .card-dia .pd-hora, html.desk .card-dia .pd-res{font-size:23px}
+html.desk .card-dia .pd-tit b{font-size:26px}
+html.desk .card-dia .pd-cancha{font-size:13px}
+html.desk .card-dia .pd-tor{font-size:14px}
+html.desk .card-dia .pd-cual, html.desk .card-dia .pd-prueba{font-size:12.5px}
+html.desk .card-dia .pd-pts-fila span{font-size:14px}
+html.desk .card-dia .pd-pts-fila em{font-size:13px}
+html.desk .card-dia .pd-pts-fila b{font-size:30px}
+html.desk .card-dia .pd-reglas{font-size:14px}
+html.desk .card-dia .pd-dest{font-size:12.5px}
+/* v332: compartir la fecha */
+.card-dia .pd-comp-off{min-height:40px;border:1px dashed var(--line);border-radius:6px;background:transparent;color:var(--dim);
+  font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:1px;cursor:not-allowed}
+.card-dia > .pd > .pd-share{flex:0 1 auto;min-height:90px;overflow-y:auto;margin:0;padding:12px 14px;text-align:left;white-space:pre-wrap;word-break:break-word;
+  border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.35);color:var(--white);font-family:var(--txt);font-size:13px;line-height:1.5}
+html.desk .card.card-dia:has(.pd-share){max-width:min(640px, 94vw);max-height:calc(100dvh - var(--ftH, 40px) - 40px)}
+html.desk .card-dia > .pd > .pd-share{font-size:14.5px}
+/* v331: el resultado real tapado hasta jugar el partido */
+.card-dia .pd-res.tapado{color:var(--dim);letter-spacing:2px}
+/* v331: los dos botones con la fecha entera, y TU FECHA VS LA REAL */
+.card-dia .pd-acc{display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.card-dia .pd-acc .cta{margin:0;min-width:0;padding-left:8px;padding-right:8px}
+.card-dia .pdr-top{display:grid;gap:2px}
+.card-dia .pdr-top .pd-tor{font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:1.5px;color:var(--gold)}
+.card-dia .pdr-top b{font-family:var(--tit);font-weight:900;font-size:18px;color:var(--white)}
+.card-dia .pdr-res{display:grid;justify-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.3)}
+.card-dia .pdr-tot{font-family:var(--led, var(--tit));font-weight:900;font-size:34px;line-height:normal;color:var(--gold)}
+.card-dia .pdr-tot small{font-family:var(--tit);font-size:12px;color:var(--dim);margin-left:4px}
+.card-dia .pdr-cs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.card-dia .pdr-c{font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:.3px;padding:3px 7px;border-radius:4px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.card-dia .pdr-c.e{border-color:var(--gold);color:var(--gold)} .card-dia .pdr-c.g{border-color:rgba(61,220,107,.6);color:var(--green)}
+.card-dia > .pd > .pdr-tabla{gap:0;display:flex;flex-direction:column}
+.card-dia .pdr-f{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 50px;align-items:center;gap:6px;padding:7px 8px;border-bottom:1px solid var(--line)}
+.card-dia .pdr-f.h{font-family:var(--tit);font-weight:800;font-size:10.5px;letter-spacing:1.5px;color:var(--dim);border-bottom:1px solid var(--gold);position:sticky;top:0;background:#07120d;z-index:1}
+.card-dia .pdr-f.h span{text-align:center} .card-dia .pdr-f.h span:first-child{text-align:left}
+.card-dia .pdr-eq{display:flex;align-items:center;gap:5px;min-width:0;font-family:var(--tit);font-weight:800;font-size:12.5px;color:var(--white)}
+.card-dia .pdr-eq > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-dia .pdr-eq svg, .card-dia .pdr-eq img{height:18px !important;width:auto !important;flex:0 0 auto}
+.card-dia .pdr-eq i{font-style:normal;color:var(--dim);font-size:10px}
+.card-dia .pdr-eq i.pdr-st{color:var(--gold);font-size:12px}
+.card-dia .pdr-r{font-family:var(--led, var(--tit));font-weight:900;font-size:16px;text-align:center;color:var(--white);line-height:normal}
+.card-dia .pdr-r.real{color:var(--dim)}
+.card-dia .pdr-p{justify-self:center;font-family:var(--tit);font-weight:900;font-size:12px;padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--dim)}
+.card-dia .pdr-p.e{background:var(--gold);border-color:var(--gold);color:#140c00} .card-dia .pdr-p.g{border-color:rgba(61,220,107,.6);color:var(--green)}
+.card-dia .pdr-f.dst{background:rgba(245,200,66,.08)}
+.card-dia .pdr-f.ok-e .pdr-r:not(.real){color:var(--gold)} .card-dia .pdr-f.ok-g .pdr-r:not(.real){color:var(--green)}
+html.desk .card.card-dia:has(.pdr-tabla){max-width:min(760px, 94vw)}
+html.desk .card-dia .pdr-eq{font-size:14px} html.desk .card-dia .pdr-r{font-size:19px}
+html.desk .card-dia .pdr-f{grid-template-columns:minmax(0,1fr) 70px 70px 64px;padding:8px 12px}
+html.desk .card-dia > .pd > .pd-lista.pdr-tabla{display:flex;flex-direction:column}
 </style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
@@ -13664,7 +13733,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 330;
+const VERSION = 331;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -14982,6 +15051,8 @@ function deskEncajar(){
     el.style.zoom = ''; el.style.maxHeight = '';
     /* el menú va a sangre: lo agranda el CSS */
     if(el.classList.contains('card-menu')) return;
+    /* PARTIDO DEL DÍA (v331): la fecha se acomoda sola (rueda la lista) */
+    if(el.classList.contains('card-dia') && el.querySelector('.pd-lista, .pd-share')) return;
     const r = el.getBoundingClientRect();
     const alto = Math.max(el.scrollHeight, r.height), ancho = r.width;
     /* **Y también crecen (v325).** Las tarjetas y los carteles eran los del
@@ -20268,7 +20339,7 @@ function startMatch(){
   render();
 }
 
-/* ================= PARTIDO DEL DÍA (v330) =================
+/* ================= PARTIDO DEL DÍA (v330, destacados y modo prueba v331, compartir v332) =================
    La fecha real de la Liga Profesional, para jugarla como un prode. Los
    partidos salen de la API pública de ESPN (la lee el navegador directo, sin
    clave): por mes (?dates=AAAAMM) y se agrupan en fechas. Cada partido se
@@ -20280,12 +20351,41 @@ function startMatch(){
    · Todo vive en este bloque y en #estiloDia. De lo demás del juego sólo se
      toca: el botón del menú, el final del partido (con G.dia no hay penales:
      el empate vale) y showMenu, que limpia G.dia.
-   · Lo jugado se guarda en este navegador (localStorage 'df-prode-v1'):
-     sobrevive a cerrar el juego; no pasa a otro teléfono ni a otra compu.
+   · Lo jugado se guarda por sesión (sessionStorage, desde v331): dura
+     mientras el juego está abierto y se borra al cerrarlo. Sin login.
    · Para volver atrás: tag `dia-antes-de-prode`. */
 const PD_API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/arg.1/scoreboard?limit=200&dates=';
 const PD_TZ = 'America/Argentina/Buenos_Aires';
-const PD_CLAVE = 'df-prode-v1';
+/* MODO PRUEBA (v331): ?hoy=AAAA-MM-DD (o AAAA-MM-DDTHH:MM, hora argentina)
+   hace de cuenta que hoy es ese día. Lo que viene después se ve sin jugar y
+   sin resultado, y lo jugado se guarda aparte ('df-prode-prueba'), así no se
+   mezcla con el prode de verdad. Moviendo el día se ve cómo llegan los puntos. */
+/* POR AHORA: el Clausura 2026 terminó, así que sin ?hoy= el juego hace de
+   cuenta que es el 5/11/2026 y se juegan enteras la última fecha regular (5 al
+   8 nov) y la anterior (30 oct al 2 nov). Con ?hoy=real usa el día de verdad.
+   Cuando se renueven las fechas: PD_HOY_FIJO = null. */
+const PD_HOY_FIJO = '2026-11-05';
+const PD_HOY = (() => {
+  if(/[?&]hoy=real\b/.test(location.search)) return null;
+  const m = /[?&]hoy=(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?/.exec(location.search) || (PD_HOY_FIJO ? [0, PD_HOY_FIJO] : null);
+  return m ? new Date(m[1] + 'T' + (m[2] || '00:00') + ':00-03:00') : null; })();
+const pdAhora = () => PD_HOY ? PD_HOY.getTime() : Date.now();
+const PD_CLAVE = PD_HOY ? 'df-prode-prueba' : 'df-prode-v1';
+/* POR SESIÓN: sin login, lo jugado vive mientras la app (o la pestaña) esté
+   abierta —recargar no lo borra— y al cerrarla se va: la próxima vez la fecha
+   está entera para jugar de nuevo. Lo que la v330 guardaba para siempre
+   (localStorage) se limpia al entrar. */
+const PD_GUARDA = (() => {
+  try{ localStorage.removeItem('df-prode-v1'); localStorage.removeItem('df-prode-prueba'); }catch(e){}
+  try{ return sessionStorage; }catch(e){ return null; } })();
+const PD_TABLA = 'https://site.api.espn.com/apis/v2/sports/soccer/arg.1/standings';
+/* DESTACADOS (v331): dos por fecha, valen doble. Primero los clásicos (en este
+   orden si cayeran más de dos), después el choque de punteros (1.° a 3.° de su
+   zona los dos), después los grandes y, si falta, el mejor partido por tabla. */
+const PD_CLASICOS = [['5','16','SUPERCLÁSICO'], ['15','11','CLÁSICO DE AVELLANEDA'], ['17','14','CLÁSICO ROSARINO'],
+  ['18','10','CLÁSICO'], ['8','9','CLÁSICO PLATENSE'], ['19','4','CLÁSICO CORDOBÉS'], ['2975','19','CLÁSICO CORDOBÉS'],
+  ['2975','4','CLÁSICO CORDOBÉS'], ['11972','9744','CLÁSICO MENDOCINO'], ['12','235','CLÁSICO DEL SUR'], ['7764','7767','CLÁSICO']];
+const PD_GRANDES = ['5', '16', '15', '11', '18'];
 /* ESPN (id del equipo) → nuestros clubes, con su escudo real y su perfil. */
 const PD_CLUB = {
   9739:'ALDOSIVI', 3:'ARGENTINOS', 9785:'TUCUMÁN', 235:'BANFIELD', 10060:'BARRACAS', 4:'BELGRANO', 5:'BOCA',
@@ -20295,11 +20395,14 @@ const PD_CLUB = {
   19:'TALLERES', 7767:'TIGRE', 20:'UNIÓN', 21:'VÉLEZ'
 };
 const PD_FASE = { 'round-of-16':'Octavos', 'quarterfinals':'Cuartos', 'semifinals':'Semifinal', 'final':'Final' };
-const PD = { meses:{}, fechas:[], cargando:null, error:null, ver:null };
+const PD = { meses:{}, fechas:[], cargando:null, error:null, ver:null, zonas:null, dest:{} };
 
 /* ---- lo guardado ---- */
-function pdLeer(){ try{ return JSON.parse(localStorage.getItem(PD_CLAVE)) || { partidos:{} }; }catch(e){ return { partidos:{} }; } }
-function pdGuardar(d){ try{ localStorage.setItem(PD_CLAVE, JSON.stringify(d)); }catch(e){} }
+function pdLeer(){ try{ return JSON.parse(PD_GUARDA.getItem(PD_CLAVE)) || { partidos:{} }; }catch(e){ return { partidos:{} }; } }
+function pdGuardar(d){ try{ PD_GUARDA.setItem(PD_CLAVE, JSON.stringify(d)); }catch(e){} }
+/* lo que vale un partido guardado: el doble si era destacado */
+const pdValor = g => { const b = pdPuntos(g, g.real); return b == null ? null : b * (g.x2 ? 2 : 1); };
+const pdPill = (pts, base) => '<em class="pd-pts ' + (base === 3 ? 'p3' : base ? 'p1' : 'p0') + '">+' + pts + (pts === 1 ? ' punto' : ' puntos') + '</em>';
 /* 3 exacto · 1 ganador o empate · 0 */
 function pdPuntos(p, r){
   if(!p || !r) return null;
@@ -20329,12 +20432,17 @@ function pdPartido(e){
     estado:st.state, terminado:!!st.completed, detalle:e.status.displayClock || st.shortDetail || '',
     L:lado('home'), V:lado('away') };
 }
+/* en modo prueba, lo que es después de «hoy» todavía no se jugó */
+function pdSimular(p){
+  if(PD_HOY && p.cuando.getTime() > PD_HOY.getTime()){ p.estado = 'pre'; p.terminado = false; p.detalle = ''; p.L.gol = null; p.V.gol = null; }
+  return p;
+}
 async function pdMes(ym){
   if(PD.meses[ym]) return PD.meses[ym];
   const r = await fetch(PD_API + ym, { cache:'no-store' });
   if(!r.ok) throw new Error('ESPN respondió ' + r.status);
   const j = await r.json();
-  return (PD.meses[ym] = (j.events || []).map(pdPartido));
+  return (PD.meses[ym] = (j.events || []).map(pdPartido).map(pdSimular));
 }
 /* Fechas: un equipo juega una vez por fecha, así que cuando un equipo se
    repite (o cambia la fase) empieza la siguiente. Las que quedan muy chicas
@@ -20382,13 +20490,158 @@ function pdFechaActual(){
    Cualquier partido de esas dos, haya empezado o no, mientras no lo hayas jugado. */
 function pdJugable(i){ const a = pdFechaActual(); return i === a || i === a - 1; }
 const pdPostergado = p => p.estado === 'post' && !p.terminado;
+/* ---- la tabla y los destacados ---- */
+async function pdZonas(){
+  if(PD.zonas) return PD.zonas;
+  try{ const j = await (await fetch(PD_TABLA, { cache:'no-store' })).json(); const z = {};
+    (j.children || []).forEach(g => ((g.standings || {}).entries || []).forEach(e => z[e.team.id] = g.name)); PD.zonas = z; }
+  catch(e){ PD.zonas = {}; }
+  return PD.zonas;
+}
+/* Para la tabla hace falta el torneo entero: se traen meses para atrás hasta
+   que la fecha más vieja cargada sea de otro torneo. Devuelve dónde quedó la fecha. */
+async function pdAsegurarTorneo(clave){
+  for(let n = 0; n < 8; n++){
+    const i = PD.fechas.findIndex(f => f.clave === clave), f = PD.fechas[i], primera = PD.fechas[0];
+    if(!f || primera.torneo.clave !== f.torneo.clave) break;
+    try{ await pdCargar(pdMasMes(PD.desde, -1), pdMasMes(PD.desde, -1)); }catch(e){ break; }
+  }
+  const i = PD.fechas.findIndex(f => f.clave === clave);
+  return i >= 0 ? i : PD.ver;
+}
+/* La tabla de la fase regular del torneo con lo jugado ANTES de la fecha i:
+   así los destacados no cambian mientras se juega la fecha. */
+function pdTabla(i){
+  const f = PD.fechas[i], z = PD.zonas || {}, T = {};
+  for(let j = 0; j < i; j++){
+    const g = PD.fechas[j];
+    if(g.torneo.clave !== f.torneo.clave || !/^torneo-/.test(g.slug)) continue;
+    g.p.forEach(p => { if(!p.terminado) return;
+      [p.L.id, p.V.id].forEach(x => T[x] = T[x] || { pts:0, dg:0, pj:0, gf:0 });
+      T[p.L.id].pj++; T[p.V.id].pj++; T[p.L.id].dg += p.L.gol - p.V.gol; T[p.V.id].dg += p.V.gol - p.L.gol; T[p.L.id].gf += p.L.gol; T[p.V.id].gf += p.V.gol;
+      if(p.L.gol > p.V.gol) T[p.L.id].pts += 3; else if(p.L.gol < p.V.gol) T[p.V.id].pts += 3; else { T[p.L.id].pts++; T[p.V.id].pts++; } });
+  }
+  const pos = {}, zonas = {};
+  Object.keys(T).forEach(x => (zonas[z[x] || '-'] = zonas[z[x] || '-'] || []).push(x));
+  Object.values(zonas).forEach(l => l.sort((a, b) => T[b].pts - T[a].pts || T[b].dg - T[a].dg || T[b].gf - T[a].gf).forEach((x, k) => pos[x] = k + 1));
+  return { pos, n:Math.max(0, ...Object.values(T).map(x => x.pj)) };
+}
+const pdClasico = p => PD_CLASICOS.findIndex(([a, b]) => (p.L.id === a && p.V.id === b) || (p.L.id === b && p.V.id === a));
+function pdDestacados(i){
+  const f = PD.fechas[i]; if(!f) return {};
+  if(PD.dest[f.clave]) return PD.dest[f.clave];
+  const out = {}, usar = (p, tx) => { if(Object.keys(out).length < 2 && !out[p.id]) out[p.id] = tx; };
+  const fase = f.slug.split('---')[1];
+  if(fase === 'final' || fase === 'semifinals'){ f.p.forEach(p => usar(p, fase === 'final' ? 'LA FINAL' : 'SEMIFINAL')); return (PD.dest[f.clave] = out); }
+  const tb = pdTabla(i), P = id => tb.pos[id] || 99, Gr = id => PD_GRANDES.includes(id) ? 1 : 0;
+  const orden = (a, b) => (P(a.L.id) + P(a.V.id)) - (P(b.L.id) + P(b.V.id)) || (Gr(b.L.id) + Gr(b.V.id)) - (Gr(a.L.id) + Gr(a.V.id));
+  const resto = () => f.p.filter(p => !out[p.id] && !pdPostergado(p));
+  resto().map(p => [p, pdClasico(p)]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]).forEach(([p, k]) => usar(p, PD_CLASICOS[k][2]));
+  const conTabla = tb.n >= 3;
+  if(conTabla) resto().filter(p => P(p.L.id) <= 3 && P(p.V.id) <= 3).sort(orden).forEach(p => usar(p, 'CHOQUE DE PUNTEROS'));
+  resto().filter(p => (Gr(p.L.id) && Gr(p.V.id)) || (conTabla && ((Gr(p.L.id) && P(p.V.id) <= 3) || (Gr(p.V.id) && P(p.L.id) <= 3))))
+    .sort(orden).forEach(p => usar(p, Gr(p.L.id) && Gr(p.V.id) ? 'CHOQUE DE GRANDES' : 'PARTIDAZO'));
+  resto().sort(orden).forEach(p => usar(p, 'PARTIDAZO'));
+  return (PD.dest[f.clave] = out);
+}
+/* el orden de la lista: los destacados primero, después por horario */
+const pdOrden = (f, dest) => f.p.slice().sort((a, b) => (dest[b.id] ? 1 : 0) - (dest[a.id] ? 1 : 0) || a.cuando - b.cuando);
+/* ---- COMPARTIR (v332): se habilita con la fecha entera jugada ---- */
+function pdEstadoFecha(f, d){
+  const jugables = f ? f.p.filter(p => !pdPostergado(p)) : [];
+  const hechos = jugables.filter(p => d.partidos[p.id]).length;
+  return { total:jugables.length, hechos, completa:jugables.length > 0 && hechos === jugables.length };
+}
+function pdTextoFecha(i){
+  const f = PD.fechas[i], d = pdActualizarReales(), dest = pdDestacados(i), tit = pdTituloFecha(f), tot = pdTotales(d, f);
+  let pend = 0;
+  const lin = pdOrden(f, dest).filter(p => d.partidos[p.id]).map(p => {
+    const g = d.partidos[p.id], base = g.real ? pdPuntos(g, g.real) : null;
+    if(base == null) pend++;
+    const ico = base == null ? '⏳' : base === 3 ? '🎯' : base === 1 ? '✅' : '❌';
+    return ico + ' ' + (dest[p.id] ? '★ ' : '') + p.L.club + ' ' + g.gL + '-' + g.gV + ' ' + p.V.club +
+      (base == null ? ' · falta el real' : ' · real ' + g.real.gL + '-' + g.real.gV + ' · +' + g.puntos);
+  });
+  const torneo = tot.torneos[f.torneo.clave];
+  const url = location.origin + location.pathname;
+  return [
+    '⚽ MI FECHA EN DUELO FUTBOLERO' + (PD_HOY ? ' (prueba)' : ''),
+    tit.tor + ' · ' + tit.dias,
+    '',
+    ...lin,
+    '',
+    '🏆 ' + tot.fechaPts + (tot.fechaPts === 1 ? ' punto' : ' puntos') + ' en la fecha' + (pend ? ' (faltan ' + pend + ' por terminar)' : ''),
+    (torneo ? '📊 ' + torneo.pts + ' en el ' + f.torneo.nombre : ''),
+    '🎯 exacto 3 · ✅ ganador 1 · ★ destacado doble',
+    '',
+    '¿Cuántos sacás vos? ' + url
+  ].filter((x, k, a) => x !== '' || (a[k - 1] !== '' && k > 0)).join('\n');
+}
+function pdCompartir(i){
+  const txt = pdTextoFecha(i);
+  const aviso = m => { const e = $('pdCompAviso'); if(e) e.textContent = m; };
+  openCard(
+    '<div class="pd pd-comp">' +
+      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<h1>COMPARTÍ TU <em>FECHA</em></h1>' +
+      '<pre class="pd-share">' + pdTxt(txt) + '</pre>' +
+      '<p class="pd-reglas" id="pdCompAviso" aria-live="polite"></p>' +
+      '<button class="cta n-verde" id="pdShare">COMPARTIR</button>' +
+      '<button class="cta alt" id="pdCopy">COPIAR EL TEXTO</button>' +
+      '<button class="cta alt n-fantasma" id="pdVolverF">VOLVER A LA FECHA</button>' +
+    '</div>', 'card-dia');
+  /* el cartel del sistema (teléfono: WhatsApp, Instagram…); si no hay, WhatsApp directo */
+  $('pdShare').onclick = async () => {
+    if(navigator.share){ try{ await navigator.share({ title:'Mi fecha en Duelo Futbolero', text:txt }); }catch(e){} return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  };
+  $('pdCopy').onclick = async () => {
+    try{ await navigator.clipboard.writeText(txt); aviso('Copiado: pegalo donde quieras.'); }
+    catch(e){ const r = document.createRange(); r.selectNodeContents(document.querySelector('.pd-share')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); aviso('Seleccionado: copialo con el menú.'); }
+  };
+  $('pdVolverF').onclick = () => { PD.ver = i; pdPintar(); };
+}
+const pdCinta = tx => '<span class="pd-dest">★ ' + pdTxt(tx) + ' <b>×2</b></span>';
+/* ---- TU FECHA VS LA REAL (v331, la A de tres): con la fecha entera jugada,
+   un resumen (puntos, exactos, ganadores, errados) y una tabla VOS · REAL ·
+   PTS en el orden de la fecha. Lo que todavía no terminó dice «—». ---- */
+function pdResultados(i){
+  const f = PD.fechas[i]; if(!f) return pdPintar();
+  const d = pdActualizarReales(), dest = pdDestacados(i), tit = pdTituloFecha(f), tot = pdTotales(d, f);
+  const filas = pdOrden(f, dest).filter(p => d.partidos[p.id]).map(p => { const g = d.partidos[p.id], base = g.real ? pdPuntos(g, g.real) : null;
+    return { p, g, base, cls:base === 3 ? 'e' : base === 1 ? 'g' : base === 0 ? 'x' : 'pend', dest:dest[p.id] }; });
+  const n = k => filas.filter(x => x.cls === k).length, e = n('e'), gn = n('g'), x = n('x'), pend = n('pend');
+  const pl = (k, uno, varios) => k + ' ' + (k === 1 ? uno : varios);
+  openCard(
+    '<div class="pd pd-resul">' +
+      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<h1>TU FECHA <em>VS</em> LA REAL</h1>' +
+      '<div class="pdr-top"><span class="pd-tor">' + pdTxt(tit.tor) + '</span><b>' + pdTxt(tit.dias) + '</b></div>' +
+      '<div class="pdr-res"><span class="pdr-tot">' + tot.fechaPts + '<small>PTS</small></span>' +
+        '<span class="pdr-cs"><span class="pdr-c e">🎯 ' + pl(e, 'exacto', 'exactos') + '</span>' +
+        '<span class="pdr-c g">✅ ' + pl(gn, 'ganador', 'ganadores') + '</span>' +
+        '<span class="pdr-c x">❌ ' + pl(x, 'errado', 'errados') + '</span>' +
+        (pend ? '<span class="pdr-c">⏳ ' + pl(pend, 'sin terminar', 'sin terminar') + '</span>' : '') + '</span></div>' +
+      '<ul class="pd-lista pdr-tabla"><li class="pdr-f h"><span>PARTIDO</span><span>VOS</span><span>REAL</span><span>PTS</span></li>' +
+        filas.map(r => '<li class="pdr-f ok-' + r.cls + (r.dest ? ' dst' : '') + '">' +
+          '<span class="pdr-eq">' + (r.dest ? '<i class="pdr-st">★</i>' : '') + pdEsc(r.p.L, 18) + '<span>' + pdTxt(r.p.L.club) + '</span><i>vs</i>' + pdEsc(r.p.V, 18) + '<span>' + pdTxt(r.p.V.club) + '</span></span>' +
+          '<span class="pdr-r">' + r.g.gL + '-' + r.g.gV + '</span>' +
+          '<span class="pdr-r real">' + (r.g.real ? r.g.real.gL + '-' + r.g.real.gV : '—') + '</span>' +
+          '<span class="pdr-p ' + r.cls + '">' + (r.g.puntos == null ? '—' : '+' + r.g.puntos) + '</span></li>').join('') +
+      '</ul>' +
+      '<button class="cta n-verde" id="pdResComp">COMPARTIR MI FECHA</button>' +
+      '<button class="cta alt n-fantasma" id="pdVolverF">VOLVER A LA FECHA</button>' +
+    '</div>', 'card-dia');
+  $('pdResComp').onclick = () => pdCompartir(i);
+  $('pdVolverF').onclick = () => { PD.ver = i; pdPintar(); };
+}
 /* Anota en lo guardado el resultado real de lo que ya terminó, para que los
    puntos queden aunque después no se vuelva a cargar ese mes. */
 function pdActualizarReales(){
   const d = pdLeer(); let cambio = false;
   Object.values(PD.meses).flat().forEach(p => {
     const g = d.partidos[p.id];
-    if(g && p.terminado && !g.real){ g.real = { gL:p.L.gol, gV:p.V.gol }; g.puntos = pdPuntos(g, g.real); cambio = true; }
+    if(g && p.terminado && !g.real){ g.real = { gL:p.L.gol, gV:p.V.gol }; g.puntos = pdValor(g); cambio = true; }
   });
   if(cambio) pdGuardar(d);
   return d;
@@ -20418,11 +20671,12 @@ async function showPartidoDia(irA){
   openCard('<div class="pd"><div class="tag">PARTIDO DEL DÍA</div><h1>LA <em>FECHA</em></h1>' +
     '<p class="pd-cargando">Buscando los partidos de la Liga Profesional…</p></div>', 'card-dia');
   try{
-    if(!PD.fechas.length){ const hoy = pdMesStr(new Date()); await pdCargar(pdMasMes(hoy, -1), pdMasMes(hoy, 1)); }
+    if(!PD.fechas.length){ const hoy = pdMesStr(new Date(pdAhora())); await Promise.all([pdCargar(pdMasMes(hoy, -1), pdMasMes(hoy, 1)), pdZonas()]); }
     PD.error = null;
   }catch(e){ PD.error = e.message || String(e); }
   if(PD.ver == null || irA === 'hoy') PD.ver = PD.fechas.length ? pdFechaActual() : 0;
   if(typeof irA === 'number') PD.ver = irA;
+  if(PD.fechas[PD.ver]) PD.ver = await pdAsegurarTorneo(PD.fechas[PD.ver].clave);
   pdPintar();
 }
 async function pdMover(dir){
@@ -20433,6 +20687,7 @@ async function pdMover(dir){
     else if(i >= PD.fechas.length){ await pdCargar(pdMasMes(PD.hasta, 1), pdMasMes(PD.hasta, 1)); }
   }catch(e){}
   PD.ver = Math.max(0, Math.min(PD.fechas.length - 1, i));
+  if(PD.fechas[PD.ver]) PD.ver = await pdAsegurarTorneo(PD.fechas[PD.ver].clave);
   pdPintar();
 }
 function pdPintar(){
@@ -20450,9 +20705,17 @@ function pdPintar(){
   const tot = pdTotales(d, f);
   const actual = pdFechaActual();
   const jugable = pdJugable(PD.ver);
-  const filas = f ? f.p.map(p => {
+  const dest = pdDestacados(PD.ver);
+  /* los destacados, primero */
+  const orden = f ? pdOrden(f, dest) : [];
+  const est = pdEstadoFecha(f, d);
+  const filas = f ? orden.map(p => {
     const g = d.partidos[p.id];
+    /* El resultado real se tapa hasta que juegues ese partido (v331): en las
+       fechas que se pueden jugar, verlo antes sería jugar con la respuesta. */
+    const tapado = jugable && !g && (p.estado === 'post' || p.estado === 'in');
     const centro = pdPostergado(p) ? '<b class="pd-hora">—</b><span class="pd-est">' + pdTxt((p.detalle || 'POSTERGADO').toUpperCase()) + '</span>'
+      : tapado ? '<b class="pd-res tapado">?<i>-</i>?</b><span class="pd-est' + (p.estado === 'post' ? ' fin">SE JUGÓ' : ' vivo">EN JUEGO') + '</span>'
       : p.estado === 'post' ? '<b class="pd-res">' + p.L.gol + '<i>-</i>' + p.V.gol + '</b><span class="pd-est fin">FINAL</span>'
       : p.estado === 'in' ? '<b class="pd-res vivo">' + (p.L.gol ?? 0) + '<i>-</i>' + (p.V.gol ?? 0) + '</b><span class="pd-est vivo">' + pdTxt(p.detalle || 'EN JUEGO') + '</span>'
       : '<b class="pd-hora">' + pdHora(p.cuando) + '</b><span class="pd-est">' + pdDia(p.cuando) + '</span>';
@@ -20460,13 +20723,14 @@ function pdPintar(){
     if(g){
       const pts = g.puntos;
       tu = '<span class="pd-tu">TU PARTIDO <b>' + g.gL + '-' + g.gV + '</b>' +
-        (pts == null ? '<em class="pd-pend">esperando el real</em>' : '<em class="pd-pts p' + pts + '">+' + pts + (pts === 1 ? ' punto' : ' puntos') + '</em>') + '</span>';
+        (pts == null ? '<em class="pd-pend">esperando el real</em>' : pdPill(pts, pdPuntos(g, g.real))) + '</span>';
     } else if(jugable && !pdPostergado(p)){
       tu = '<button class="pd-jugar" data-pd="' + p.id + '">JUGAR</button>';
     } else {
       tu = '<span class="pd-tu nojug">No lo jugaste</span>';
     }
-    return '<li class="pd-p' + (g ? ' jugado' : '') + '">' +
+    return '<li class="pd-p' + (g ? ' jugado' : '') + (dest[p.id] ? ' destacado' : '') + '">' +
+      (dest[p.id] ? pdCinta(dest[p.id]) : '') +
       '<div class="pd-lin">' +
         '<span class="pd-eq loc">' + pdEsc(p.L, 26) + '<span>' + pdTxt(p.L.club) + '</span></span>' +
         '<span class="pd-mid">' + centro + '</span>' +
@@ -20480,6 +20744,7 @@ function pdPintar(){
   openCard(
     '<div class="pd">' +
       '<div class="tag">PARTIDO DEL DÍA</div>' +
+      (PD_HOY ? '<div class="pd-prueba">MODO PRUEBA · HOY ES ' + pdTxt(pdDia(PD_HOY)) + '</div>' : '') +
       '<div class="pd-nav">' +
         '<button class="pd-flecha" id="pdAnt" aria-label="Fecha anterior">‹</button>' +
         '<div class="pd-tit"><span class="pd-tor">' + pdTxt(tit.tor) + '</span><b>' + pdTxt(tit.dias) + '</b>' +
@@ -20491,9 +20756,14 @@ function pdPintar(){
         '<span><em>' + pdTxt(f ? f.torneo.nombre.toUpperCase() : 'TORNEO') + '</em><b>' + (torneo ? torneo.pts : 0) + '</b> pts</span>' +
       '</div>' +
       (f ? '<ul class="pd-lista">' + filas + '</ul>' : '<p class="pd-nota">No hay partidos cargados para esta fecha.</p>') +
-      '<p class="pd-reglas">Cada partido se juega una vez. Cuando termina el real: <b>resultado exacto 3</b>, <b>ganador o empate 1</b>.</p>' +
+      (est.total ? (est.completa
+        ? '<div class="pd-acc"><button class="cta n-verde" id="pdRes">VER MIS RESULTADOS</button><button class="cta alt" id="pdComp">COMPARTIR</button></div>'
+        : '<button class="pd-comp-off" disabled>RESULTADOS Y COMPARTIR · jugá los ' + est.total + ' (' + est.hechos + ' de ' + est.total + ')</button>') : '') +
+      '<p class="pd-reglas">Cada partido se juega una vez. Cuando termina el real: <b>resultado exacto 3</b>, <b>ganador o empate 1</b>. Los <b>★ destacados valen doble</b>.</p>' +
       '<button class="cta alt n-fantasma" id="pdVolver">VOLVER AL MENÚ</button>' +
     '</div>', 'card-dia');
+  if($('pdComp')) $('pdComp').onclick = () => pdCompartir(PD.ver);
+  if($('pdRes')) $('pdRes').onclick = () => pdResultados(PD.ver);
   $('pdAnt').onclick = () => pdMover(-1);
   $('pdSig').onclick = () => pdMover(1);
   $('pdVolver').onclick = () => showMenu();
@@ -20519,6 +20789,7 @@ function pdElegir(p){
     '<div class="pd pd-eleg">' +
       '<div class="tag">PARTIDO DEL DÍA</div>' +
       '<h1>¿CON QUIÉN <em>JUGÁS?</em></h1>' +
+      (pdDestacados(PD.ver)[p.id] ? '<div class="pd-dest-fila">' + pdCinta(pdDestacados(PD.ver)[p.id]) + '</div>' : '') +
       '<p class="pd-info">' + pdDia(p.cuando) + ' · ' + pdHora(p.cuando) + ' · ' + pdTxt(p.estadio) + '</p>' +
       '<div class="pd-lados">' + carta(p.L, 'L') + '<span class="pd-vs">VS</span>' + carta(p.V, 'V') + '</div>' +
       '<p class="pd-reglas">Lo jugás <b>una sola vez</b>: tu resultado queda como pronóstico del partido real.</p>' +
@@ -20541,7 +20812,7 @@ function pdJugar(p, cual){
   G.copa[0] = Object.assign({}, base, { name:'PARTIDO DEL DÍA', rival:el.club, eq:el.eq || null });
   G.ronda = 0;
   G.escudoProx = null;
-  G.dia = { id:p.id, cual, fecha:PD.ver, L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
+  G.dia = { id:p.id, cual, fecha:PD.ver, x2:!!pdDestacados(PD.ver)[p.id], dest:pdDestacados(PD.ver)[p.id] || '', L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
   showElegirItems();
 }
 
@@ -20552,30 +20823,33 @@ async function pdFin(){
   const d = pdLeer();
   const p = Object.values(PD.meses).flat().find(x => x.id === dia.id);
   if(!d.partidos[dia.id]){
-    d.partidos[dia.id] = { gL, gV, cual:dia.cual, L:dia.L, V:dia.V, torneo:dia.torneo, torneoNombre:dia.torneoNombre, cuando:dia.cuando, jugado:new Date().toISOString() };
-    if(p && p.terminado){ d.partidos[dia.id].real = { gL:p.L.gol, gV:p.V.gol }; d.partidos[dia.id].puntos = pdPuntos(d.partidos[dia.id], d.partidos[dia.id].real); }
+    d.partidos[dia.id] = { gL, gV, x2:dia.x2, cual:dia.cual, L:dia.L, V:dia.V, torneo:dia.torneo, torneoNombre:dia.torneoNombre, cuando:dia.cuando, jugado:new Date().toISOString() };
+    if(p && p.terminado){ d.partidos[dia.id].real = { gL:p.L.gol, gV:p.V.gol }; d.partidos[dia.id].puntos = pdValor(d.partidos[dia.id]); }
     pdGuardar(d);
   }
-  const g = d.partidos[dia.id];
+  const g = d.partidos[dia.id], base = g.real ? pdPuntos(g, g.real) : null;
   G.phase = 'lost';
   const gane = G.gU > G.gC, empate = G.gU === G.gC;
   openCard(
     '<div class="pd pd-fin">' +
       '<div class="tag">PARTIDO DEL DÍA</div>' +
       '<div class="final-tit ' + (gane ? 'pasa' : empate ? '' : 'perdio') + '">' + (gane ? 'GANASTE' : empate ? 'EMPATASTE' : 'PERDISTE') + '</div>' +
+      (dia.x2 ? '<div class="pd-dest-fila">' + pdCinta(dia.dest) + '</div>' : '') +
       marcadorFinal(G.copa[0].rival, false) +
       '<p class="pd-info">Tu pronóstico: <b>' + pdTxt(dia.L) + ' ' + gL + ' - ' + gV + ' ' + pdTxt(dia.V) + '</b></p>' +
       (g.real
         ? '<p class="pd-info">El real terminó: <b>' + pdTxt(dia.L) + ' ' + g.real.gL + ' - ' + g.real.gV + ' ' + pdTxt(dia.V) + '</b></p>' +
-          '<p class="pd-fin-pts"><em class="pd-pts p' + g.puntos + '">+' + g.puntos + (g.puntos === 1 ? ' punto' : ' puntos') + '</em> ' +
-          (g.puntos === 3 ? '¡Resultado exacto!' : g.puntos === 1 ? 'Acertaste quién ganó' : 'Esta vez no') + '</p>'
+          '<p class="pd-fin-pts">' + pdPill(g.puntos, base) + ' ' +
+          (base === 3 ? '¡Resultado exacto!' : base === 1 ? 'Acertaste quién ganó' : 'Esta vez no') + (g.x2 && base ? ' · doble por destacado' : '') + '</p>'
         : '<p class="pd-reglas">El partido real se juega el ' + pdDia(new Date(dia.cuando)) + ' a las ' + pdHora(new Date(dia.cuando)) +
-          '. Cuando termine, se compara: <b>exacto 3</b>, <b>ganador o empate 1</b>.</p>') +
-      '<button class="cta n-verde" id="pdVerFecha">VER LA FECHA</button>' +
+          '. Cuando termine, se compara: <b>exacto ' + (dia.x2 ? 6 : 3) + '</b>, <b>ganador o empate ' + (dia.x2 ? 2 : 1) + '</b>' + (dia.x2 ? ' (doble por destacado)' : '') + '.</p>') +
+      (pdEstadoFecha(PD.fechas[dia.fecha], d).completa ? '<p class="pd-fin-pts">¡Jugaste la fecha entera!</p><button class="cta n-verde" id="pdResFin">VER MIS RESULTADOS</button>' : '') +
+      '<button class="cta ' + (pdEstadoFecha(PD.fechas[dia.fecha], d).completa ? 'alt' : 'n-verde') + '" id="pdVerFecha">VER LA FECHA</button>' +
       '<button class="cta alt n-fantasma" id="pdMenu">VOLVER AL MENÚ</button>' +
     '</div>', 'card-dia');
   G.dia = null;
   $('pdVerFecha').onclick = () => showPartidoDia(dia.fecha);
+  if($('pdResFin')) $('pdResFin').onclick = () => pdResultados(dia.fecha);
   $('pdMenu').onclick = () => showMenu();
 }
 
