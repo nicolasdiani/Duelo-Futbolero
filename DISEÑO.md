@@ -16775,3 +16775,14 @@ Si elegís la misma fila dos veces seguidas, en la jugada siguiente se traba una
 Probado (`plan-v328.js`): 200 de 200 veces se traba la JUGADA cuando está en la fila repetida; sin ella, al azar; y jugando la misma fila dos veces con el mouse, queda trabada.
 
 Para volver atrás: tag `trabas-antes-de-jugada` (= v327).
+
+## v329 · El sorteo de la mesa, más visible (sólo escritorio)
+
+En compu las cartas no se agrandan (v324), así que el cursor del sorteo quedaba en un borde blanco de 3px, el mismo grosor que el resaltado de la fila tomada, y casi no se distinguía. Ahora:
+
+- **El cursor** (`.foco`): borde blanco de **5px** y un brillo blanco fuerte.
+- **La carta que sale** (`.elegida`): **6px**, más brillo y luz por dentro; las otras de la línea (`.apagada`) quedan casi negras.
+
+Sólo en `#estiloDesk`, bajo `html.desk`: el teléfono no cambia. Se eligió la A entre tres (blanco grueso, dorado, marco afuera). Probado (`plan-v329.js`): en 1366, 1920 y el iPad el cursor tiene 5px y la elegida 6px, en el teléfono sigue como antes, y en un sorteo de verdad con el mouse el cursor recorre la fila con el borde nuevo.
+
+Para volver atrás: tag `sorteo-antes-de-blanco` (= v328).

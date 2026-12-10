@@ -11567,6 +11567,18 @@ html.desk .cro-tiempo{display:block;margin-top:6px;text-align:center;font-family
    `pantallas-antes-de-grande`. */
 html.desk .card-menu .mm-abajo{zoom:1.28}
 html.desk .card-menu .mk-nom{zoom:1.15}
+
+/* ================= EL SORTEO DE LA MESA, MÁS VISIBLE (v329) =================
+   Sólo escritorio. En compu las cartas no se agrandan (v324), así que el
+   cursor del sorteo quedaba en un borde blanco de 3px, el mismo grosor que el
+   resaltado de la fila tomada, y casi no se distinguía. Ahora el cursor lleva
+   borde blanco de 5px con un brillo fuerte, y la carta que sale 6px, más
+   brillo y luz por dentro; las otras de la línea quedan casi negras. Se eligió
+   la A entre tres (blanco grueso, dorado, marco afuera). Para volver atrás:
+   tag sorteo-antes-de-blanco. */
+html.desk .board .cell.foco{border:5px solid #fff !important;box-shadow:0 0 0 2px rgba(255,255,255,.6), 0 0 34px 6px rgba(255,255,255,.55) !important;z-index:4}
+html.desk .board .cell.elegida{border:6px solid #fff !important;box-shadow:inset 0 0 30px rgba(255,255,255,.35), 0 0 0 3px rgba(255,255,255,.75), 0 0 44px 10px rgba(255,255,255,.6) !important;z-index:5}
+html.desk .board .cell.apagada{opacity:.22}
 </style>
 <script>
 /* ?clasico=1 apaga el estilo PANTALLA LED y deja el clásico (v280). */
@@ -13564,7 +13576,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 328;
+const VERSION = 329;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
