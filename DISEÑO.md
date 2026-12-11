@@ -16866,3 +16866,16 @@ El modo PARTIDO DEL DÍA pasa a llamarse **PARTIDOS DE LA FECHA**, porque se jue
 Probado en 402, 320 y 1366: todas las pruebas de la fecha y de LA PREVIA, la general 49/49 y las pantallas del teléfono iguales a la base.
 
 Para volver atrás: tag `nombre-antes-de-fecha` (= v333).
+
+## v335 · Partido suelto 3/3 sin ítems y columna a 1, FECHA N, resultado al medio, tablero de puntos y ficha de ítems en compu
+
+- **Partido único y PARTIDOS DE LA FECHA: sin ítems, 3 de aguante y 3 de racha** (`SUELTO_EQUIPO`). Con 4/4 y tres ítems te fundías en un tercio de los partidos y llenabas la racha en tres de cada cuatro: el aguante casi no se tocaba y el partido quedaba fácil (+21 de ganados menos perdidos). Simulado con 27.000 partidos por variante (`plan-aguante-racha.js`): con 3/3 sin ítems te fundís en el 66%, llenás la racha en el 84%, hay más llegadas de los dos lados (1,04 a favor y 0,98 en contra por partido) y queda parejo (+9). LA PREVIA muestra TU EQUIPO · SIN ÍTEMS con AGUANTE 3 y RACHA PARA EL GOL 3. El campeonato y el 1 vs 1 siguen con 4/4 y sus ítems: el tope de la racha vuelve a 4 y la columna a 2 al arrancar cualquier partido que no sea suelto.
+- **La columna cuesta 1 de racha en el partido suelto** (`costoColumna`): con la racha en 3, a 2 casi no se usaba. Más columnas y más posibilidades; simulado queda +11 (la racha se llena en el 77% porque se gasta en columnas). El campeonato sigue en 2.
+- **FECHA N en vez de PARTIDOS DE LA FECHA** en lo que es de una fecha puntual: el banner del partido, LA PREVIA, ¿CON QUIÉN JUGÁS?, el final, TU FECHA VS LA REAL y compartir (`pdNomFecha`; en los playoffs, la fase). La lista y el menú siguen diciendo PARTIDOS DE LA FECHA.
+- **El resultado siempre al medio del banner**, en todos los modos. Se corría hasta 44px en el teléfono y 127 en la compu según el largo de los nombres y del rótulo. Ahora el partido ocupa todo el banner con el mismo margen de los dos lados (`mqCentrar`, la punta más ancha) y cada nombre tiene su mitad; si no entra, la letra baja hasta un 72% antes de cortarse. En el teléfono el rótulo va en hasta dos renglones (PARTIDO / ÚNICO).
+- **TUS PUNTOS EN LA FECHA como tablero:** FECHA | PUNTOS | JUGADOS, con los puntos al medio en LED grande y verde.
+- **Compu: la ficha de los ítems se ve entera.** Colgada del ítem la recortaba la columna (`overflow:hidden`) y se veía sólo el borde. Ahora va sobre la pantalla, al costado del ítem que tenga lugar y metida entre los bordes. El teléfono no cambia.
+
+Probado: `plan-banner.js` (60, seis medidas y cinco cruces de nombres), `plan-suelto-33.js` (12), `plan-ficha-desk.js` (13), `plan-suelto.js`, `plan-parejos3.js`, `plan-v330/331/331-sesion/332/333`, la general 49/49 y las pantallas del teléfono iguales a la base.
+
+Para volver atrás: tag `suelto-antes-de-3-3` (= v334; también `ficha-antes-de-fija`).

@@ -5014,6 +5014,10 @@ body{padding-bottom:36px}
   }
   .mq-izq{justify-self:start;gap:4px}
   .mq-ronda{font-size:9px;letter-spacing:1px}
+  /* v335: en dos renglones (PARTIDO / ÚNICO, FECHA / 15): con el resultado
+     al medio, el margen de los dos lados es el de la punta más ancha, y el
+     rótulo en un renglón le dejaba 17px a cada nombre en 320. */
+  .mq-ronda{max-width:9ch;line-height:1.15;white-space:normal;overflow-wrap:normal}
   /* **La chapa se achica de verdad.** Tenía un `transform:scale(.75)`, que
      pinta más chico pero **no achica la caja**: seguía ocupando sus 120px de
      ancho y empujaba el marcador hasta dejar el nombre del rival en «DEPO…».
@@ -11555,6 +11559,23 @@ html.desk{--cro:clamp(64px, 9.4vh, 112px)}
 html.desk .cro-min{font-size:clamp(24px, 3.8vh, 44px)}
 html.desk .cro-lb{font-size:11px;letter-spacing:2px}
 html.desk .mq-reloj{display:flex;flex-direction:column;align-items:center}
+
+/* ---- v335: EL RESULTADO SIEMPRE AL MEDIO DEL BANNER ----
+   El marcador vivía en la columna del medio de `auto 1fr auto`: el rótulo de
+   la izquierda y el reloj no miden lo mismo, y adentro los dos nombres
+   tampoco, así que el 2-1 se corría hasta 44px en el teléfono y 127 en la
+   compu según quién jugara. Ahora el partido ocupa las tres columnas, con el
+   mismo margen de los dos lados (`--mq-lado`, el ancho de la punta más ancha,
+   lo pone `mqCentrar`), y adentro va en `1fr auto 1fr`: cada nombre en su
+   mitad, pegado a su número. El rótulo y el reloj quedan encima, en sus
+   puntas. */
+html .marquesina > .mq-izq{grid-column:1;grid-row:1;position:relative;z-index:1}
+html .marquesina > .mq-reloj{grid-column:3;grid-row:1;position:relative;z-index:1}
+html .marquesina > .mq-partido{grid-column:1 / -1;grid-row:1;min-width:0;padding-inline:var(--mq-lado, 0px);box-sizing:border-box}
+html .marquesina .mq-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-self:stretch;width:100%;min-width:0}
+html .marquesina .mq-eq{min-width:0;max-width:100%}
+html .marquesina .mq-eq.mio{justify-self:end}
+html .marquesina .mq-eq.suyo{justify-self:start}
 .cro-tiempo{display:none}
 html.desk .cro-tiempo{display:block;margin-top:6px;text-align:center;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:2px;color:var(--dim);white-space:nowrap}
 
@@ -11794,6 +11815,27 @@ html.desk .card-dia .pdc-rot{font-size:15px}
 html.desk .card-dia .pdc-res{font-size:16px}
 html.desk .card-dia .pdc-res small{font-size:13px}
 html.desk .card-dia .pdc-fila em{font-size:15px}
+
+/* ---- v335: TUS PUNTOS EN LA FECHA como tablero ----
+   FECHA | PUNTOS | JUGADOS, los puntos al medio en LED grande y verde. */
+.card-dia .pd-pts-fila.tab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 8px;
+  border:1px solid rgba(61,220,107,.45);border-radius:10px;background:#050a07;box-shadow:inset 0 0 18px rgba(61,220,107,.08)}
+.card-dia .pd-pts-fila.tab .pdt-lado{display:grid;justify-items:center;gap:1px}
+.card-dia .pd-pts-fila.tab .pdt-rot{font-family:var(--tit);font-weight:800;font-size:11px;letter-spacing:2px;color:var(--dim)}
+.card-dia .pd-pts-fila.tab .pdt-lado b{display:flex;align-items:baseline;white-space:nowrap;font-family:var(--led, var(--tit));font-weight:900;font-size:22px;line-height:normal;color:var(--white)}
+.card-dia .pd-pts-fila.tab .pdt-lado small{opacity:.5;font-size:.7em}
+.card-dia .pd-pts-fila.tab .pdt-medio{display:grid;justify-items:center;padding:2px 22px;border-left:1px dashed rgba(61,220,107,.3);border-right:1px dashed rgba(61,220,107,.3)}
+.card-dia .pd-pts-fila.tab .pdt-num{font-family:var(--led, var(--tit));font-weight:900;font-size:50px;line-height:normal;color:var(--green);text-shadow:0 0 14px rgba(61,220,107,.45)}
+.card-dia .pd-pts-fila.tab .pdt-medio .pdt-rot{color:var(--green);margin-top:-4px}
+@media (max-height:640px){
+  .card-dia .pd-pts-fila.tab{padding:3px 8px}
+  .card-dia .pd-pts-fila.tab .pdt-num{font-size:36px}
+  .card-dia .pd-pts-fila.tab .pdt-lado b{font-size:18px}
+  .card-dia .pd-pts-fila.tab .pdt-rot{font-size:10px}
+}
+html.desk .card-dia .pd-pts-fila.tab .pdt-num{font-size:58px}
+html.desk .card-dia .pd-pts-fila.tab .pdt-rot{font-size:12.5px}
+html.desk .card-dia .pd-pts-fila.tab .pdt-lado b{font-size:26px}
 </style>
 <style id="estiloPrevia">
 /* LA PREVIA del partido suelto (v332): los dos clubes con su perfil, el cruce
@@ -11828,6 +11870,8 @@ html.desk .card-dia .pdc-fila em{font-size:15px}
 .card-previa .pv-items > div{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .card-previa .pv-it{display:inline-flex;align-items:center;gap:5px;font-family:var(--tit);font-weight:800;font-size:12px;letter-spacing:.8px;color:var(--white);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(7,18,13,.7)}
 .card-previa .pv-it .ii-svg{width:18px;height:18px}
+.card-previa .pv-eq .pv-it b{color:var(--gold);font-weight:900}
+.card-previa .pv-eq .pv-it{white-space:nowrap}
 .card-previa .pv-it i{font-style:normal;font-weight:900;color:#140c00;background:var(--gold);border-radius:3px;padding:1px 4px;font-size:11px}
 .card-previa .cta{margin-top:0}
 @media (max-height:600px){
@@ -12636,6 +12680,34 @@ function escudoRealDe(e){
 
 /* El escudo de un club es un objeto de cuatro campos, y `pat` puede no
    estar: los escudos armados a mano no lo traen. */
+/* v335: el margen igual de los dos lados del marcador —el ancho de la punta
+   más ancha, el rótulo o el reloj, más el hueco—, para que el resultado quede
+   en el centro del banner. Se mide en cada render y cuando cambia el tamaño. */
+function mqCentrar(){
+  const m = document.querySelector('.marquesina'); if(!m) return;
+  const i = m.querySelector('.mq-izq'), r = m.querySelector('.mq-reloj');
+  const gap = parseFloat(getComputedStyle(m).columnGap) || 0;
+  const lado = Math.ceil(Math.max(i ? i.offsetWidth : 0, r ? r.offsetWidth : 0) + gap);
+  if(m.style.getPropertyValue('--mq-lado') !== lado + 'px') m.style.setProperty('--mq-lado', lado + 'px');
+  /* Cada nombre tiene su mitad. Si no entra, la letra baja hasta un 72% antes
+     de cortarse con puntos suspensivos: «INDEPENDIENTE» entra entero en 320. */
+  const sc = m.querySelector('.mq-score'), cf = m.querySelector('.mq-cifras');
+  if(!sc || !cf) return;
+  const g = parseFloat(getComputedStyle(sc).columnGap) || 0;
+  const disp = Math.floor(Math.max(0, (sc.clientWidth - cf.offsetWidth - 2 * g) / 2));
+  m.querySelectorAll('.mq-nom').forEach(n => {
+    n.style.fontSize = ''; n.style.maxWidth = disp + 'px';
+    const base = parseFloat(getComputedStyle(n).fontSize), nat = n.scrollWidth;
+    if(disp > 0 && nat > disp) n.style.fontSize = Math.max(base * .72, base * disp / nat * .98).toFixed(2) + 'px';
+  });
+}
+(function mqObservar(){
+  if(!window.ResizeObserver) return;
+  if(document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', mqObservar);
+  const ro = new ResizeObserver(() => mqCentrar());
+  document.querySelectorAll('.marquesina > .mq-izq, .marquesina > .mq-reloj, .marquesina').forEach(e => ro.observe(e));
+})();
+
 /* Cuánto agranda el marco de la tablet y la compu (1 en el teléfono). */
 function escalaDelMarco(){
   try{ const f = window.frameElement; return f ? (f.getBoundingClientRect().width / window.innerWidth) || 1 : 1; }
@@ -13848,7 +13920,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 334;
+const VERSION = 335;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -13880,6 +13952,9 @@ const RACHA_MAX    = 4;
 
    La puerta sale sola: `colReady` se compara contra esta misma constante. */
 const COSTO_COLUMNA = 2;
+/* v335: en el partido suelto (único y de la fecha) la columna cuesta 1 —con la
+   racha en 3, a 2 casi no se usaba—. El campeonato y el 1 vs 1 siguen en 2. */
+const costoColumna = () => (typeof esSuelto === 'function' && esSuelto()) ? SUELTO_EQUIPO.columna : COSTO_COLUMNA;
 
 /* Cuántas cartas puede haber trabadas a la vez. Cuatro es lo normal —una por
    fila— y la quinta se reserva al castigo por repetirse de fila. */
@@ -14963,6 +15038,7 @@ function render(){
     $('escU').innerHTML = miEscudo(26);
     $('escC').innerHTML = escudoDe(G.escudoRival, 26);
   }
+  mqCentrar();   // v335: con el rótulo y los nombres ya puestos
   if(G.modo === 'duelo'){
     /* Los goles se leen del jugador: `scoreU`/`scoreC` los escriben ahí en el
        mismo momento del gol, así que no dependen de cuándo cierra el turno. */
@@ -15274,7 +15350,7 @@ function renderBoard(){
   // selección por columna: se habilita con COSTO_COLUMNA de racha, no con la racha llena
   const colBar = $('colPicks');
   const rachaReady = G.racha >= G.rachaMax;          // habilita la situación de gol
-  const colReady   = G.racha >= COSTO_COLUMNA;      // habilita las columnas
+  const colReady   = G.racha >= costoColumna();      // habilita las columnas
   const libre = !G.busy && !G.targeting && G.phase === 'match';
 
   /* Las dos salidas de la racha se muestran SIEMPRE, apagadas mientras no las
@@ -15322,7 +15398,7 @@ function renderBoard(){
       b.innerHTML =
         '<span class="ck">C' + (c+1) + '</span>' +
         (alive ? '<span class="cs">' + Math.round(100/alive) + '%</span>' : '') +
-        '<span class="cc">−' + COSTO_COLUMNA + '<i class="ir"></i></span>' +
+        '<span class="cc">−' + costoColumna() + '<i class="ir"></i></span>' +
         /* El reflejo sólo en las que se pueden gastar, igual que en los ítems:
            si lo llevaran todas dejaría de significar «ésta sí». */
         (usable ? '<span class="i-brillo"></span>' : '');
@@ -15885,7 +15961,9 @@ function abrirFicha(k, btn){
   const barra = (document.querySelector('.item-list') || btn).getBoundingClientRect();
   f.style.setProperty('--fy', Math.round(barra.bottom + 8) + 'px');
 
-  btn.appendChild(f);
+  /* En compu va colgada del body (v335): dentro del ítem la recortaba la
+     columna y `fixed` tomaba de marco al ítem. Ver «En compu, fija». */
+  (document.documentElement.classList.contains('desk') ? document.body : btn).appendChild(f);
   btn.classList.add('abierto');
   /* El color del ítem en la ficha y en su recuadro (v276). */
   f.classList.add('t-' + I.tono);
@@ -15936,7 +16014,25 @@ function abrirFicha(k, btn){
      Se mide una vez puesta y, si se sale, se la corre lo justo contra el borde
      que la empuja. El `calc` conserva el centrado en el ítem como punto de
      partida, así que cuando entra no se mueve nada. */
-  if(getComputedStyle(f).position === 'absolute'){
+  /* **En compu, fija sobre la pantalla (v335).** La columna de los ítems tiene
+     `overflow:hidden`: colgada del ítem, cuando no entraba hacia afuera se
+     pasaba al otro lado y quedaba recortada por la columna —se veía sólo el
+     borde—. Ahora se ubica con `position:fixed` al lado del ítem que tenga
+     lugar (primero hacia el centro de la pantalla), centrada a su altura y
+     metida entre los bordes. El teléfono sigue como estaba. */
+  if(document.documentElement.classList.contains('desk')){
+    const MB = 12, GAP = 10;
+    Object.assign(f.style, { position:'fixed', right:'auto', transform:'none', margin:'0' });
+    const fw = f.offsetWidth, fh = Math.max(f.offsetHeight, f.scrollHeight);
+    const haciaCentro = r.left + r.width / 2 > window.innerWidth / 2 ? 'izq' : 'der';
+    const izq = r.left - GAP - fw, der = r.right + GAP;
+    let x = haciaCentro === 'izq' ? (izq >= MB ? izq : der) : (der + fw <= window.innerWidth - MB ? der : izq);
+    x = Math.max(MB, Math.min(x, window.innerWidth - fw - MB));
+    const y = Math.max(MB, Math.min(r.top + r.height / 2 - fh / 2, window.innerHeight - fh - MB));
+    f.style.left = Math.round(x) + 'px';
+    f.style.top = Math.round(y) + 'px';
+    f.classList.add('ficha-fija', x < r.left ? 'a-izq' : 'a-der');
+  } else if(getComputedStyle(f).position === 'absolute'){
     const MB = 12;
     const rf = f.getBoundingClientRect();
     let dy = 0;
@@ -16085,8 +16181,9 @@ async function chooseLine(kind, idx){
 
   let coords = jugables(kind, idx);
   if(kind === 'col'){
-    G.racha = clamp(G.racha - COSTO_COLUMNA, 0, G.rachaMax);
-    say('<i class="ir"></i> Gastás ' + COSTO_COLUMNA + ' de racha para atacar por la columna ' + (idx+1) +
+    const cuesta = costoColumna();
+    G.racha = clamp(G.racha - cuesta, 0, G.rachaMax);
+    say('<i class="ir"></i> Gastás ' + cuesta + ' de racha para atacar por la columna ' + (idx+1) +
         '. Te quedan ' + G.racha + '.', 'big');
     G.ultimaFila = null;          // la columna no cuenta para la repetición
   } else {
@@ -17931,7 +18028,7 @@ async function sumarRacha(n){
 function rayosLlenos(){
   const art = ARTSRC('ico_racha');
   let h = '<div class="a-rayos">';
-  for(let i = 0; i < RACHA_MAX; i++){
+  for(let i = 0; i < G.rachaMax; i++){
     h += art
       ? '<img src="' + art + '" alt="" style="animation-delay:' + (i * 90) + 'ms">'
       : '<i class="ir" style="animation-delay:' + (i * 90) + 'ms"></i>';
@@ -19612,6 +19709,16 @@ const SUELTO_ITEMS = [{ suplentes:2, grito:1 }, { suplentes:2, revision:1 }, { g
 const perfilDe = nm => PERFIL_EQUIPO[nm] || 'pa';
 const sueltoCruce = (yo, su) => yo === su ? 'par' : SUELTO_GANA[yo] === su ? 'ven' : 'des';
 
+/* v335: el partido suelto (único y de la fecha) se juega **sin ítems y con 3
+   de aguante y 3 de racha**. Con 4/4 y tres ítems te fundías en un tercio de
+   los partidos y llenabas la racha en tres de cada cuatro: el aguante casi no
+   se tocaba y el partido se ganaba solo (+21 de ganados menos perdidos en
+   27.000 simulados por variante). Con 3/3 te fundís en dos de cada tres,
+   llenás la racha en el 84%, hay más llegadas de los dos lados y queda
+   parejo (+8). La columna cuesta 1 de racha (ver `costoColumna`). El
+   campeonato sigue con 4/4, sus ítems y la columna a 2. */
+const SUELTO_EQUIPO = { aguante:3, racha:3, columna:1 };
+
 function armarSuelto(eq, nombre, rival){
   const yo = perfilDe(G.club), su = eq ? perfilDe(eq.nm) : 'pa';
   const cruce = sueltoCruce(yo, su);
@@ -19619,7 +19726,9 @@ function armarSuelto(eq, nombre, rival){
   if(!atk) [atk, def] = chance(.5) ? [4, 3] : [3, 4];
   G.copa = [{ name:nombre, reloj:9, lvl, rival:rival || eq.nm, eq }];
   G.ronda = 0; G.atk = atk; G.def = def; G.escudoProx = null;
-  G.items = Object.assign({}, SUELTO_ITEMS[rnd(SUELTO_ITEMS.length)]);
+  G.items = {};
+  G.maxCampeonato = G.aguanteMax = G.aguante = SUELTO_EQUIPO.aguante;
+  G.racha = 0; G.rachaMax = SUELTO_EQUIPO.racha;
   G.suelto = { yo, su, cruce, eq, nombre, rival:rival || (eq && eq.nm) };
 }
 
@@ -19662,9 +19771,10 @@ function showPrevia(){
       '</div>' +
       '<div class="pv-cruce c-' + S.cruce + '"><b>' + (S.cruce === 'ven' ? 'VENTAJA' : S.cruce === 'des' ? 'DESVENTAJA' : 'PAREJO') + '</b><span>' + tx + '</span></div>' +
       '<div class="pv-st">' + stat('atk', 'ATAQUE', G.atk) + stat('def', 'DEFENSA', G.def) + '</div>' +
-      '<div class="pv-items"><span class="pv-rot">TUS ÍTEMS · AL AZAR</span><div>' +
-        Object.keys(G.items).map(k => '<span class="pv-it">' + icoItem(k) + '<b>' + ITEMS[k].corto + '</b>' +
-          (G.items[k] > 1 ? '<i>x' + G.items[k] + '</i>' : '') + '</span>').join('') +
+      /* v335: sin ítems; lo que se lleva al partido es el aguante y la racha */
+      '<div class="pv-items pv-eq"><span class="pv-rot">TU EQUIPO · SIN ÍTEMS</span><div>' +
+        '<span class="pv-it">AGUANTE <b>' + G.aguanteMax + '</b></span>' +
+        '<span class="pv-it">RACHA PARA EL GOL <b>' + G.rachaMax + '</b></span>' +
       '</div></div>' +
       '<button class="cta n-verde" id="pvGo">' + ICO('pelota') + 'JUGAR EL PARTIDO</button>' +
       '<button class="cta alt n-fantasma" id="pvBack">' + (G.dia ? 'VOLVER A LA FECHA' : 'VOLVER AL MENÚ') + '</button>' +
@@ -20582,6 +20692,7 @@ function newRun(encadenar, sinArrancar){
   G.aguanteMax = G.maxCampeonato;
   G.aguante = G.maxCampeonato;   // el equipo arranca entero en cada campeonato
   G.racha = 0;
+  G.rachaMax = RACHA_MAX;        // v335: el partido suelto la deja en 3
   G.historial = [];
   /* Antes del debut, el vestuario: el primer punto se elige mirando al rival
      (v269). */
@@ -20608,6 +20719,8 @@ function startMatch(){
   // descansa— pero el aguante con el que llegás es el que traés del anterior.
   G.aguanteMax = G.maxCampeonato;
   G.aguante = clamp(G.aguante, 1, G.aguanteMax);
+  G.rachaMax = esSuelto() ? SUELTO_EQUIPO.racha : RACHA_MAX;   // v335: 3 en el partido suelto
+  G.racha = clamp(G.racha, 0, G.rachaMax);
   G.ultimaFila = null; G.marcarFila = null;
   G.busy = false; G.targeting = false; G.armed = null;
   G.phase = 'match';
@@ -20870,7 +20983,7 @@ function pdCompartir(i){
   const aviso = m => { const e = $('pdCompAviso'); if(e) e.textContent = m; };
   openCard(
     '<div class="pd pd-comp">' +
-      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
+      '<div class="tag">' + pdTxt(pdNomFecha(i)) + '</div>' +
       '<h1>COMPARTÍ TU <em>FECHA</em></h1>' +
       '<pre class="pd-share">' + pdTxt(txt) + '</pre>' +
       '<p class="pd-reglas" id="pdCompAviso" aria-live="polite"></p>' +
@@ -20902,7 +21015,7 @@ function pdResultados(i){
   const pl = (k, uno, varios) => k + ' ' + (k === 1 ? uno : varios);
   openCard(
     '<div class="pd pd-resul">' +
-      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
+      '<div class="tag">' + pdTxt(pdNomFecha(i)) + '</div>' +
       '<h1>TU FECHA <em>VS</em> LA REAL</h1>' +
       '<div class="pdr-top"><span class="pd-tor">' + pdTxt(tit.tor) + '</span><b>' + pdTxt(tit.nom) + '</b></div>' +
       '<div class="pdr-res"><span class="pdr-tot">' + tot.fechaPts + '<small>PTS</small></span>' +
@@ -20958,6 +21071,10 @@ function pdTituloFecha(f){
   const T = f.torneo;
   return { tor:T.nombre.toUpperCase(), nom:T.fase ? T.fase.toUpperCase() : 'FECHA ' + pdNumero(f) };
 }
+/* v335: el nombre de una fecha puntual —FECHA 15, o la fase en los playoffs—,
+   para lo que es de esa fecha (el partido, LA PREVIA, el final, resultados y
+   compartir). La lista y el menú siguen diciendo PARTIDOS DE LA FECHA. */
+const pdNomFecha = i => (PD.fechas && PD.fechas[i]) ? pdTituloFecha(PD.fechas[i]).nom : 'PARTIDOS DE LA FECHA';
 const pdEsc = (lado, size) => lado.eq ? escudoDe(escudoDeEquipo(lado.eq), size) : '<span class="pd-esc-gen">' + lado.club.slice(0, 2) + '</span>';
 const pdTxt = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
@@ -21045,8 +21162,13 @@ function pdPintar(){
           '<span class="pd-cual">' + (PD.ver < actual ? 'YA SE JUGÓ' : PD.ver > actual ? 'PRÓXIMA' : arranco ? 'EN JUEGO' : 'POR JUGARSE') + (jugable ? ' · LA PODÉS JUGAR' : '') + '</span></div>' +
         '<button class="pd-flecha" id="pdSig" aria-label="Fecha siguiente">›</button>' +
       '</div>' +
-      '<div class="pd-pts-fila uno">' +
-        '<span><em>TUS PUNTOS EN LA ' + pdTxt(tit.nom) + '</em><b>' + tot.fechaPts + '</b><i>pts · ' + tot.fechaJug + ' de ' + (f ? f.p.length : 0) + ' jugados</i></span>' +
+      /* v335: el tablero —FECHA | PUNTOS | JUGADOS—, con los puntos al medio,
+         grandes y en verde. Va con <div> y no <span>: las reglas viejas de
+         `.pd-pts-fila span` son de la caja de antes. */
+      '<div class="pd-pts-fila tab" aria-label="' + tot.fechaPts + (tot.fechaPts === 1 ? ' punto' : ' puntos') + ' en la ' + pdTxt(tit.nom) + '">' +
+        '<div class="pdt-lado"><div class="pdt-rot">FECHA</div><b>' + pdTxt(tit.nom.replace(/^FECHA\s*/, '')) + '</b></div>' +
+        '<div class="pdt-medio"><b class="pdt-num">' + tot.fechaPts + '</b><div class="pdt-rot">' + (tot.fechaPts === 1 ? 'PUNTO' : 'PUNTOS') + '</div></div>' +
+        '<div class="pdt-lado"><div class="pdt-rot">JUGADOS</div><b>' + tot.fechaJug + '<small>/' + (f ? f.p.length : 0) + '</small></b></div>' +
       '</div>' +
       (f ? '<ul class="pd-lista">' + filas + '</ul>' : '<p class="pd-nota">No hay partidos cargados para esta fecha.</p>') +
       (est.total ? (est.completa
@@ -21086,7 +21208,7 @@ function pdElegir(p){
     '</button>';
   openCard(
     '<div class="pd pd-eleg">' +
-      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
+      '<div class="tag">' + pdTxt(pdNomFecha(PD.ver)) + '</div>' +
       '<h1>¿CON QUIÉN <em>JUGÁS?</em></h1>' +
       (pdDestacados(PD.ver)[p.id] ? '<div class="pd-dest-fila">' + pdCinta(pdDestacados(PD.ver)[p.id]) + '</div>' : '') +
       '<p class="pd-info">' + pdDia(p.cuando) + ' · ' + pdHora(p.cuando) + ' · ' + pdTxt(p.estadio) + '</p>' +
@@ -21108,7 +21230,7 @@ function pdJugar(p, cual){
   newRun(false, true);
   /* v332: el rival real con su perfil; la dificultad sale del cruce de
      perfiles (LA PREVIA), no del nivel del club */
-  armarSuelto(el.eq || null, 'PARTIDOS DE LA FECHA', el.club);
+  armarSuelto(el.eq || null, pdNomFecha(PD.ver), el.club);   // v335: el banner y LA PREVIA dicen FECHA N
   G.dia = { id:p.id, cual, fecha:PD.ver, x2:!!pdDestacados(PD.ver)[p.id], dest:pdDestacados(PD.ver)[p.id] || '', L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
   showPrevia();
 }
@@ -21150,7 +21272,7 @@ async function pdFin(){
   const gane = G.gU > G.gC, empate = G.gU === G.gC;
   openCard(
     '<div class="pd pd-fin">' +
-      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
+      '<div class="tag">' + pdTxt(pdNomFecha(dia.fecha)) + '</div>' +
       '<div class="final-tit ' + (gane ? 'pasa' : empate ? '' : 'perdio') + '">' + (gane ? 'GANASTE' : empate ? 'EMPATASTE' : 'PERDISTE') + '</div>' +
       (dia.x2 ? '<div class="pd-dest-fila">' + pdCinta(dia.dest) + '</div>' : '') +
       pdComparar(p, g, dia) +
