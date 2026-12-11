@@ -16836,3 +16836,25 @@ El PARTIDO ÚNICO y el PARTIDO DEL DÍA ya no pasan por ELEGÍ TUS ÍTEMS ni por
 Probado: `plan-suelto.js` (31), la general 49/49, `plan-v330/331/331-sesion/332` y las pantallas del teléfono iguales a la base. Análisis en `pruebas/dificultad/` (`plan-dificultad`, `plan-reparto`, `plan-perfiles`, `plan-calibrar2`).
 
 Para volver atrás: tag `suelto-antes-de-previa` (= v331).
+
+## v333 · La fecha con su número y los partidos sueltos parejos
+
+**PARTIDO DEL DÍA**
+
+- **El número de fecha en vez de los días:** «CLAUSURA 2026 / FECHA 16», también en TU FECHA VS LA REAL y en el texto para compartir; en los playoffs, la ronda (OCTAVOS, CUARTOS…). ESPN no trae el número: se cuentan las fechas del torneo desde la primera.
+- **Fechas bien armadas:** cada partido va a la fecha más vieja del torneo donde no jugó ninguno de los dos, así un postergado vuelve a su fecha aunque se juegue días después. Antes los postergados partían fechas y el Clausura llegaba a «FECHA 18»; ahora son 16 fechas de 15 partidos.
+- **Sólo los puntos de la fecha:** una caja, «TUS PUNTOS EN LA FECHA 16». Se fue el total del torneo.
+- **Se juegan la fecha anterior y la actual;** las demás se miran con sus resultados. Arriba dice YA SE JUGÓ, POR JUGARSE, EN JUEGO o PRÓXIMA, y «· LA PODÉS JUGAR» en las dos que se juegan. En modo prueba (5/11/2026) la FECHA 15 tiene los reales terminados y la 16 es la actual, sin resultados.
+- **TU PARTIDO en la lista:** una franja al pie de la tarjeta, de lado a lado, con tu resultado grande en LED, los puntos siempre en verde y la etiqueta dorada EXACTO cuando clavaste el resultado (se eligió la B entre centrado, franja y al lado del real).
+- **Al terminar el partido:** TU PARTIDO y EL REAL uno abajo del otro, con los escudos en el orden del partido real. Si el real ya terminó, cómo te fue y los puntos en verde (EXACTO con etiqueta); si no, el día y la hora y cuánto vale.
+
+**PARTIDO ÚNICO y PARTIDO DEL DÍA (la misma lógica)**
+
+- **Duelos parejos:** cada duelo vale tu stat de ese lado con un punto menos, igual o uno más, en tercios. Antes salían de 3 a 7 contra stats de 3 o 4. Con VENTAJA el −1 sale la mitad de las veces; con DESVENTAJA, el +1. Stats 3 y 3 en todos los cruces (la ventaja ya no suma un punto).
+- **SPONSOR → MINI JUEGO:** en un partido solo la plata no compra nada. El SPONSOR pasa a ser un duelo al azar (defensor, arquero, medio o delantero) igual a tu stat: sí o sí se juega el mano a mano. FAMA y PUBLICIDAD siguen.
+- **Mazo propio y más duro** (`SUELTO_MAZO`, POOLS 6 a 8, que el campeonato no usa): menos ayudas y goles a favor, más situaciones del rival y golpes. Calibrado con 12.000 partidos por cruce, ganar menos perder: rival OFENSIVO +13 / +5 / −6, NEUTRAL +12 / +2 / −5, DEFENSIVO +18 / +8 / −3 (ventaja / parejo / desventaja).
+- **El campeonato y el 1 vs 1 no cambian:** sólo cuenta como partido suelto una copa de un solo partido armada por LA PREVIA.
+
+Probado: `plan-v333.js` (25), `plan-parejos3.js` (13), `plan-suelto.js` (31), `plan-v330/331/331-sesion/332`, la general 49/49 y las pantallas del teléfono iguales a la base.
+
+Para volver atrás: tags `fecha-antes-de-numero` y `parejos-antes-de-duelos` (= v332).
