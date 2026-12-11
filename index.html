@@ -11580,9 +11580,9 @@ html.desk .board .cell.foco{border:5px solid #fff !important;box-shadow:0 0 0 2p
 html.desk .board .cell.elegida{border:6px solid #fff !important;box-shadow:inset 0 0 30px rgba(255,255,255,.35), 0 0 0 3px rgba(255,255,255,.75), 0 0 44px 10px rgba(255,255,255,.6) !important;z-index:5}
 html.desk .board .cell.apagada{opacity:.22}
 </style>
-<!-- PARTIDO DEL DÍA (v330): hoja propia, vale en LED y en clásico -->
+<!-- PARTIDOS DE LA FECHA (v330): hoja propia, vale en LED y en clásico -->
 <style id="estiloDia">
-/* ================= PARTIDO DEL DÍA (v330) =================
+/* ================= PARTIDOS DE LA FECHA (v330) =================
    La pantalla de la fecha, la de elegir equipo y la del final. Usa los colores
    y letras del juego (sirve en LED y en clásico). La lista de partidos rueda
    adentro de su caja: una fecha tiene 15 partidos y no entran en un teléfono. */
@@ -13848,7 +13848,7 @@ const icoItem = k => {
    da a vos. Por eso valen lo mismo. */
 /* Número de versión. Sube con cada entrega; se muestra en la pantalla de inicio
    para poder confirmar qué build se está jugando cuando aparece un bug. */
-const VERSION = 333;
+const VERSION = 334;
 
 const AGUANTE_BASE = 4;
 /* El aguante máximo se degrada DENTRO del partido: cada vez que te fundís,
@@ -15167,7 +15167,7 @@ function deskEncajar(){
     el.style.zoom = ''; el.style.maxHeight = '';
     /* el menú va a sangre: lo agranda el CSS */
     if(el.classList.contains('card-menu')) return;
-    /* PARTIDO DEL DÍA (v331): la fecha se acomoda sola (rueda la lista) */
+    /* PARTIDOS DE LA FECHA (v331): la fecha se acomoda sola (rueda la lista) */
     if(el.classList.contains('card-dia') && el.querySelector('.pd-lista, .pd-share')) return;
     const r = el.getBoundingClientRect();
     const alto = Math.max(el.scrollHeight, r.height), ancho = r.width;
@@ -18674,7 +18674,7 @@ async function endMatch(){
   render();
   await wait(500);
 
-  /* PARTIDO DEL DÍA (v330): el resultado es el pronóstico, empate incluido */
+  /* PARTIDOS DE LA FECHA (v330): el resultado es el pronóstico, empate incluido */
   if(G.dia) return pdFin();
   if(G.gU === G.gC){ return penalShootout(); }
   if(G.gU > G.gC) return matchWon();
@@ -19516,7 +19516,7 @@ function showElegirItems(){
 }
 
 /* ---------------- LA PREVIA del partido suelto (v332) ----------------
-   El PARTIDO ÚNICO y el PARTIDO DEL DÍA ya no eligen puntos ni ítems: todo se
+   El PARTIDO ÚNICO y los PARTIDOS DE LA FECHA ya no eligen puntos ni ítems: todo se
    arma solo con el perfil de los dos clubes. Piedra, papel o tijera:
 
      OFENSIVO le gana a NEUTRAL   · el que propone le gana al que no arriesga
@@ -20212,7 +20212,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
 }
 
 function showMenu(){
-  G.dia = null;   // PARTIDO DEL DÍA (v330): al volver al menú se sale del modo
+  G.dia = null;   // PARTIDOS DE LA FECHA (v330): al volver al menú se sale del modo
   const logo = ARTSRC('logo');
   const fondo = ARTSRC('cancha');   // el estadio desde arriba, ahora a sangre
 
@@ -20248,13 +20248,13 @@ function showMenu(){
           '</span>' +
           '<span class="i-brillo"></span>' +
         '</button>' +
-        /* PARTIDO DEL DÍA (v330): la fecha real de la Liga Profesional, como un prode */
+        /* PARTIDOS DE LA FECHA (v330): la fecha real de la Liga Profesional, como un prode */
         '<button class="mm-dia" data-menu="dia">' + ICO('pelota') +
-          '<span class="mm-dia-txt"><b>PARTIDO DEL DÍA</b><small>La fecha real: jugala y sumá puntos</small></span><i>NUEVO</i>' +
+          '<span class="mm-dia-txt"><b>PARTIDOS DE LA FECHA</b><small>La fecha real: jugala y sumá puntos</small></span><i>NUEVO</i>' +
         '</button>' +
         '<div class="mm-chips">' +
-          /* PARTIDO DEL DÍA en pantallas bajas: un chip más en vez de la franja (v330) */
-          '<button class="mm-chip mm-chip-dia" data-menu="dia">' + ICO('pelota') + '<span class="mm-c-nm">PARTIDO<br>DEL DÍA</span></button>' +
+          /* PARTIDOS DE LA FECHA en pantallas bajas: un chip más en vez de la franja (v330) */
+          '<button class="mm-chip mm-chip-dia" data-menu="dia">' + ICO('pelota') + '<span class="mm-c-nm">PARTIDOS<br>DE LA FECHA</span></button>' +
           '<button class="mm-chip" data-menu="unico">' +
             ICO('pelota') + '<span class="mm-c-nm">PARTIDO<br>ÚNICO</span>' +
           '</button>' +
@@ -20616,7 +20616,7 @@ function startMatch(){
   render();
 }
 
-/* ================= PARTIDO DEL DÍA (v330, destacados y modo prueba v331, compartir v332) =================
+/* ================= PARTIDOS DE LA FECHA (v330, destacados y modo prueba v331, compartir v332) =================
    La fecha real de la Liga Profesional, para jugarla como un prode. Los
    partidos salen de la API pública de ESPN (la lee el navegador directo, sin
    clave): por mes (?dates=AAAAMM) y se agrupan en fechas. Cada partido se
@@ -20870,7 +20870,7 @@ function pdCompartir(i){
   const aviso = m => { const e = $('pdCompAviso'); if(e) e.textContent = m; };
   openCard(
     '<div class="pd pd-comp">' +
-      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
       '<h1>COMPARTÍ TU <em>FECHA</em></h1>' +
       '<pre class="pd-share">' + pdTxt(txt) + '</pre>' +
       '<p class="pd-reglas" id="pdCompAviso" aria-live="polite"></p>' +
@@ -20902,7 +20902,7 @@ function pdResultados(i){
   const pl = (k, uno, varios) => k + ' ' + (k === 1 ? uno : varios);
   openCard(
     '<div class="pd pd-resul">' +
-      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
       '<h1>TU FECHA <em>VS</em> LA REAL</h1>' +
       '<div class="pdr-top"><span class="pd-tor">' + pdTxt(tit.tor) + '</span><b>' + pdTxt(tit.nom) + '</b></div>' +
       '<div class="pdr-res"><span class="pdr-tot">' + tot.fechaPts + '<small>PTS</small></span>' +
@@ -20964,7 +20964,7 @@ const pdTxt = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;'
 /* ---- la pantalla de la fecha ---- */
 async function showPartidoDia(irA){
   G.dia = null;
-  openCard('<div class="pd"><div class="tag">PARTIDO DEL DÍA</div><h1>LA <em>FECHA</em></h1>' +
+  openCard('<div class="pd"><div class="tag">PARTIDOS DE LA FECHA</div><h1>LA <em>FECHA</em></h1>' +
     '<p class="pd-cargando">Buscando los partidos de la Liga Profesional…</p></div>', 'card-dia');
   try{
     if(!PD.fechas.length){ const hoy = pdMesStr(new Date(pdAhora())); await Promise.all([pdCargar(pdMasMes(hoy, -1), pdMasMes(hoy, 1)), pdZonas()]); }
@@ -20988,7 +20988,7 @@ async function pdMover(dir){
 }
 function pdPintar(){
   if(PD.error && !PD.fechas.length){
-    openCard('<div class="pd"><div class="tag">PARTIDO DEL DÍA</div><h1>LA <em>FECHA</em></h1>' +
+    openCard('<div class="pd"><div class="tag">PARTIDOS DE LA FECHA</div><h1>LA <em>FECHA</em></h1>' +
       '<p class="pd-nota">No pudimos traer los partidos de hoy. Revisá la conexión y probá de nuevo.</p>' +
       '<button class="cta n-verde" id="pdOtra">PROBAR DE NUEVO</button>' +
       '<button class="cta alt n-fantasma" id="pdVolver">VOLVER AL MENÚ</button></div>', 'card-dia');
@@ -21037,7 +21037,7 @@ function pdPintar(){
   const arranco = f && f.p.some(p => p.estado !== 'pre');
   openCard(
     '<div class="pd">' +
-      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
       (PD_HOY ? '<div class="pd-prueba">MODO PRUEBA · HOY ES ' + pdTxt(pdDia(PD_HOY)) + '</div>' : '') +
       '<div class="pd-nav">' +
         '<button class="pd-flecha" id="pdAnt" aria-label="Fecha anterior">‹</button>' +
@@ -21086,7 +21086,7 @@ function pdElegir(p){
     '</button>';
   openCard(
     '<div class="pd pd-eleg">' +
-      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
       '<h1>¿CON QUIÉN <em>JUGÁS?</em></h1>' +
       (pdDestacados(PD.ver)[p.id] ? '<div class="pd-dest-fila">' + pdCinta(pdDestacados(PD.ver)[p.id]) + '</div>' : '') +
       '<p class="pd-info">' + pdDia(p.cuando) + ' · ' + pdHora(p.cuando) + ' · ' + pdTxt(p.estadio) + '</p>' +
@@ -21108,7 +21108,7 @@ function pdJugar(p, cual){
   newRun(false, true);
   /* v332: el rival real con su perfil; la dificultad sale del cruce de
      perfiles (LA PREVIA), no del nivel del club */
-  armarSuelto(el.eq || null, 'PARTIDO DEL DÍA', el.club);
+  armarSuelto(el.eq || null, 'PARTIDOS DE LA FECHA', el.club);
   G.dia = { id:p.id, cual, fecha:PD.ver, x2:!!pdDestacados(PD.ver)[p.id], dest:pdDestacados(PD.ver)[p.id] || '', L:p.L.club, V:p.V.club, torneo:p.torneo.clave, torneoNombre:p.torneo.nombre, cuando:p.cuando.toISOString() };
   showPrevia();
 }
@@ -21150,7 +21150,7 @@ async function pdFin(){
   const gane = G.gU > G.gC, empate = G.gU === G.gC;
   openCard(
     '<div class="pd pd-fin">' +
-      '<div class="tag">PARTIDO DEL DÍA</div>' +
+      '<div class="tag">PARTIDOS DE LA FECHA</div>' +
       '<div class="final-tit ' + (gane ? 'pasa' : empate ? '' : 'perdio') + '">' + (gane ? 'GANASTE' : empate ? 'EMPATASTE' : 'PERDISTE') + '</div>' +
       (dia.x2 ? '<div class="pd-dest-fila">' + pdCinta(dia.dest) + '</div>' : '') +
       pdComparar(p, g, dia) +

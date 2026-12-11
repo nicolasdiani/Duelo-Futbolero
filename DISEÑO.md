@@ -16858,3 +16858,11 @@ Para volver atrás: tag `suelto-antes-de-previa` (= v331).
 Probado: `plan-v333.js` (25), `plan-parejos3.js` (13), `plan-suelto.js` (31), `plan-v330/331/331-sesion/332`, la general 49/49 y las pantallas del teléfono iguales a la base.
 
 Para volver atrás: tags `fecha-antes-de-numero` y `parejos-antes-de-duelos` (= v332).
+
+## v334 · PARTIDOS DE LA FECHA
+
+El modo PARTIDO DEL DÍA pasa a llamarse **PARTIDOS DE LA FECHA**, porque se juega la fecha entera y no un partido por día. Cambia en todos lados: la franja del menú y su botón chico de pantallas bajas (tres renglones: PARTIDOS / DE LA / FECHA), el rótulo de la fecha, ¿CON QUIÉN JUGÁS?, LA PREVIA, el marcador de la mesa (entra en un renglón), el final, TU FECHA VS LA REAL y compartir. Los nombres internos del código (`G.dia`, `pd…`) no cambian.
+
+Probado en 402, 320 y 1366: todas las pruebas de la fecha y de LA PREVIA, la general 49/49 y las pantallas del teléfono iguales a la base.
+
+Para volver atrás: tag `nombre-antes-de-fecha` (= v333).
